@@ -18,7 +18,7 @@ public class BuffIconClient
 
 	private List<Entry> mEntries = new List<Entry>();
 
-	private TypedWeakReference<CharacterModelController> mTarget;
+	private CharacterModelController mTarget;
 
 	private string mActiveIcon = string.Empty;
 
@@ -28,7 +28,7 @@ public class BuffIconClient
 
 	public BuffIconClient(CharacterModelController mc)
 	{
-		mTarget = new TypedWeakReference<CharacterModelController>(mc);
+		mTarget = mc;
 	}
 
 	public void Update()
@@ -118,16 +118,13 @@ public class BuffIconClient
 	{
 		KillActiveIcon();
 		mActiveIcon = e.iconFile;
-		if (!object.ReferenceEquals(mTarget.ptr, null))
+		if (e.asEffect)
 		{
-			if (e.asEffect)
-			{
-				mActiveGO = mTarget.ptr.SpawnEffectAtJoint(WeakGlobalInstance<BuffIconManager>.Instance.GetPrefab(mActiveIcon), "buff_icon", true);
-			}
-			else
-			{
-				mActiveGO = mTarget.ptr.InstantiateObjectOnJoint(WeakGlobalInstance<BuffIconManager>.Instance.GetPrefab(mActiveIcon), "buff_icon");
-			}
+			mActiveGO = mTarget.SpawnEffectAtJoint(WeakGlobalInstance<BuffIconManager>.instance.GetPrefab(mActiveIcon), "buff_icon", true);
+		}
+		else
+		{
+			mActiveGO = mTarget.InstantiateObjectOnJoint(WeakGlobalInstance<BuffIconManager>.instance.GetPrefab(mActiveIcon), "buff_icon");
 		}
 	}
 

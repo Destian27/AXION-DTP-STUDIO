@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,59 +6,36 @@ public class ProjectileManager : WeakGlobalInstance<ProjectileManager>
 {
 	private List<Projectile> mProjectiles = new List<Projectile>();
 
-	private Dictionary<string, DataBundleRecordHandle<ProjectileSchema>> data = new Dictionary<string, DataBundleRecordHandle<ProjectileSchema>>();
-
-	public static string UdamanTableName
-	{
-		get
-		{
-			return "Projectiles";
-		}
-	}
-
-	public ProjectileSchema this[string type]
-	{
-		get
-		{
-			DataBundleRecordHandle<ProjectileSchema> value;
-			if (data.TryGetValue(type, out value))
-			{
-				return value.Data;
-			}
-			return null;
-		}
-	}
-
-	public List<Projectile> projectiles
-	{
-		get
-		{
-			return mProjectiles;
-		}
-		private set
-		{
-			mProjectiles = value;
-		}
-	}
+	private GameObject[] mProjectilePrefabs = new GameObject[Enum.GetNames(typeof(Projectile.EProjectileType)).Length];
 
 	public ProjectileManager()
 	{
 		SetUniqueInstance(this);
-		foreach (string item in DataBundleRuntime.Instance.EnumerateRecordKeys<ProjectileSchema>(UdamanTableName))
+		mProjectilePrefabs[1] = Resources.Load("Props/PFArrow") as GameObject;
+		mProjectilePrefabs[2] = Resources.Load("Props/PFArrow") as GameObject;
+		mProjectilePrefabs[3] = Resources.Load("Props/PFArrow") as GameObject;
+		mProjectilePrefabs[4] = Resources.Load("Props/PFArrow") as GameObject;
+		mProjectilePrefabs[5] = Resources.Load("Props/PFArrow") as GameObject;
+		mProjectilePrefabs[6] = Resources.Load("Props/PFBullet") as GameObject;
+		mProjectilePrefabs[7] = Resources.Load("Props/PFArrowIce") as GameObject;
+		if (Singleton<PlayModesManager>.instance.selectedMode == "classic")
 		{
-			DataBundleRecordHandle<ProjectileSchema> dataBundleRecordHandle = new DataBundleRecordHandle<ProjectileSchema>(UdamanTableName, item);
-			dataBundleRecordHandle.Load(DataBundleResourceGroup.InGame, true, null);
-			data[dataBundleRecordHandle.Data.id.Key] = dataBundleRecordHandle;
+			mProjectilePrefabs[8] = Resources.Load("FX/HealBolt") as GameObject;
+			mProjectilePrefabs[9] = Resources.Load("FX/EvilHealBolt") as GameObject;
 		}
-	}
-
-	public void UnloadData()
-	{
-		foreach (DataBundleRecordHandle<ProjectileSchema> value in data.Values)
+		else
 		{
-			value.Unload();
+			mProjectilePrefabs[8] = Resources.Load("FX/EvilHealBolt") as GameObject;
+			mProjectilePrefabs[9] = Resources.Load("FX/HealBolt") as GameObject;
 		}
-		data.Clear();
+		mProjectilePrefabs[10] = Resources.Load("Props/PFAssassinStar") as GameObject;
+		mProjectilePrefabs[11] = Resources.Load("Props/PFArrowHero") as GameObject;
+		mProjectilePrefabs[12] = Resources.Load("Props/PFArrowHeroUpgrade1") as GameObject;
+		mProjectilePrefabs[13] = Resources.Load("Props/PFArrowHeroUpgrade2") as GameObject;
+		mProjectilePrefabs[14] = Resources.Load("Props/PFArrowHeroUpgrade2") as GameObject;
+		mProjectilePrefabs[15] = Resources.Load("Props/PFArrowHeroUpgrade2") as GameObject;
+		mProjectilePrefabs[16] = Resources.Load("Props/PFZombieHeroArrow") as GameObject;
+		mProjectilePrefabs[17] = Resources.Load("Props/PFZombieHeroArrowUpgrade") as GameObject;
 	}
 
 	public void Update()
@@ -65,10 +43,7 @@ public class ProjectileManager : WeakGlobalInstance<ProjectileManager>
 		for (int num = mProjectiles.Count - 1; num >= 0; num--)
 		{
 			Projectile projectile = mProjectiles[num];
-			if (!projectile.isDone)
-			{
-				projectile.Update();
-			}
+			projectile.Update();
 			if (projectile.isDone)
 			{
 				projectile.Destroy();
@@ -77,74 +52,96 @@ public class ProjectileManager : WeakGlobalInstance<ProjectileManager>
 		}
 	}
 
-	public void SpawnProjectile(string type, float damage, Character shooter, Character target, Vector3 spawnPos)
+	public void SpawnProjectile(Projectile.EProjectileType type, float damage, Character shooter, Character target, Vector3 spawnPos)
 	{
-		if (!(type == "None") && !(type == "SpawnFriend"))
+		if (type != 0 && type != Projectile.EProjectileType.SpawnFriend)
 		{
 			mProjectiles.Add(new Arrow(type, shooter, target, damage, spawnPos));
 		}
 	}
 
-	public bool ProjectileArcs(string type)
+	public GameObject PrefabForProjectile(Projectile.EProjectileType type)
 	{
-		ProjectileSchema projectileSchema = this[type];
-		if (projectileSchema != null)
-		{
-			return projectileSchema.arcs;
-		}
-		return false;
+		return mProjectilePrefabs[(int)type];
 	}
 
-	public bool ProjectileNeedsBothHands(string type)
+	public static bool ProjectileArcs(Projectile.EProjectileType type)
 	{
-		ProjectileSchema projectileSchema = this[type];
-		if (projectileSchema != null)
+		switch (type)
 		{
-			return projectileSchema.needsBothHands;
+		case Projectile.EProjectileType.Arrow:
+		case Projectile.EProjectileType.FireArrow:
+		case Projectile.EProjectileType.BlueFireArrow:
+		case Projectile.EProjectileType.ExplodingArrow:
+		case Projectile.EProjectileType.BigExplodingArrow:
+		case Projectile.EProjectileType.IceArrow:
+			return true;
+		default:
+			return false;
 		}
-		return false;
 	}
 
-	public bool ProjectileShownWhileAiming(string type)
+	public static bool ProjectileNeedsBothHands(Projectile.EProjectileType type)
 	{
-		ProjectileSchema projectileSchema = this[type];
-		if (projectileSchema != null)
+		switch (type)
 		{
-			return projectileSchema.shownWhileAiming;
+		case Projectile.EProjectileType.Arrow:
+		case Projectile.EProjectileType.FireArrow:
+		case Projectile.EProjectileType.BlueFireArrow:
+		case Projectile.EProjectileType.ExplodingArrow:
+		case Projectile.EProjectileType.BigExplodingArrow:
+		case Projectile.EProjectileType.Bullet:
+		case Projectile.EProjectileType.IceArrow:
+		case Projectile.EProjectileType.HeroArrow:
+		case Projectile.EProjectileType.HeroFireArrow:
+		case Projectile.EProjectileType.HeroBlueFireArrow:
+		case Projectile.EProjectileType.HeroExplodingArrow:
+		case Projectile.EProjectileType.HeroBigExplodingArrow:
+		case Projectile.EProjectileType.BoneArrow:
+		case Projectile.EProjectileType.BoneArrowUpgraded:
+			return true;
+		default:
+			return false;
 		}
-		return false;
 	}
 
-	public Vector3 ProjectileAimPosForTarget(string type, Vector3 spawnPos, Vector3 targetPos)
+	public static bool ProjectileShownWhileAiming(Projectile.EProjectileType type)
+	{
+		switch (type)
+		{
+		case Projectile.EProjectileType.Arrow:
+		case Projectile.EProjectileType.FireArrow:
+		case Projectile.EProjectileType.BlueFireArrow:
+		case Projectile.EProjectileType.ExplodingArrow:
+		case Projectile.EProjectileType.BigExplodingArrow:
+		case Projectile.EProjectileType.IceArrow:
+		case Projectile.EProjectileType.HeroArrow:
+		case Projectile.EProjectileType.HeroFireArrow:
+		case Projectile.EProjectileType.HeroBlueFireArrow:
+		case Projectile.EProjectileType.HeroExplodingArrow:
+		case Projectile.EProjectileType.HeroBigExplodingArrow:
+		case Projectile.EProjectileType.BoneArrow:
+		case Projectile.EProjectileType.BoneArrowUpgraded:
+			return true;
+		default:
+			return false;
+		}
+	}
+
+	public static Vector3 ProjectileAimPosForTarget(Projectile.EProjectileType type, Vector3 spawnPos, Vector3 targetPos)
 	{
 		if (ProjectileArcs(type))
 		{
-			if (Mathf.Abs(spawnPos.z - targetPos.z) <= 3f && Mathf.Abs(spawnPos.y - targetPos.y) <= 0.5f)
+			if (Mathf.Abs(spawnPos.z - targetPos.z) <= 300f)
 			{
 				return targetPos;
 			}
-			float num = Vector3.Distance(spawnPos, targetPos) - 0.2f;
+			float num = Vector3.Distance(spawnPos, targetPos) - 20f;
 			float num2 = num * 0.2f;
 			Vector3 result = (targetPos + spawnPos) * 0.5f;
 			result.y += num2 * 2f;
 			return result;
 		}
 		return targetPos;
-	}
-
-	public bool IsProjectileInRange(GameRange range, bool bIsEnemy)
-	{
-		foreach (Projectile projectile in projectiles)
-		{
-			if (bIsEnemy != projectile.shooter.isEnemy)
-			{
-				float z = projectile.transform.position.z;
-				if (range.Contains(z))
-				{
-					return true;
-				}
-			}
-		}
-		return false;
 	}
 }

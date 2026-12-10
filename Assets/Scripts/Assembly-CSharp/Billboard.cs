@@ -9,17 +9,14 @@ public class Billboard : MonoBehaviour
 	private void Start()
 	{
 		myTransform = base.transform;
-		if (WeakGlobalMonoBehavior<InGameImpl>.Exists)
-		{
-			cameraTransform = WeakGlobalMonoBehavior<InGameImpl>.Instance.gameCamera.transform;
-		}
+		cameraTransform = Camera.main.transform;
 	}
 
 	private void LateUpdate()
 	{
-		if (cameraTransform == null && WeakGlobalMonoBehavior<InGameImpl>.Exists)
+		if (cameraTransform == null)
 		{
-			cameraTransform = WeakGlobalMonoBehavior<InGameImpl>.Instance.gameCamera.transform;
+			cameraTransform = Camera.main.transform;
 		}
 		myTransform.LookAt(myTransform.position + cameraTransform.rotation * new Vector3(0f, 0f, 1f));
 	}

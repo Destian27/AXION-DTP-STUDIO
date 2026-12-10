@@ -2,123 +2,47 @@ using System.Collections.Generic;
 
 public class PlayStatistics : Singleton<PlayStatistics>
 {
-	public class Data
+	public struct Stats
 	{
-		public class LootEntry
-		{
-			public string id;
+		public bool zombieModeStartedUnlocked;
 
-			public int num;
+		public int lastWavePlayed;
 
-			public string packId;
+		public int lastWaveLevel;
 
-			public ECollectableType? presentType;
-		}
+		public bool lastWaveWon;
 
-		public int wavePlayed;
+		public int lastWaveTotalEnemies;
 
-		public int wavePlayedLevel;
+		public int lastWaveCoinsAward;
 
-		public bool victory;
+		public int lastWaveCoinsCollected;
 
-		public int inGameGoldGained;
+		public bool heroUsedHisMeleeAttack;
 
-		public int inGameSoulsAwarded;
+		public bool heroUsedHisRangedAttack;
 
-		public int inGameSoulsGained;
+		public bool heroInvokedHelpers;
 
-		public List<LootEntry> loot;
+		public bool gateWasDamaged;
 
-		public int totalLootDroppedValue;
+		public bool summonedTroopOtherThanFarmerOrSwordsmith;
 
-		public int droppedCoins;
+		public bool summonedTroopFarmer;
 
-		public int droppedGems;
+		public bool summonedTroopSwordsmith;
 
-		public int droppedSouls;
-
-		public int droppedUnlockables;
-
-		public int droppedOtherValue;
-
-		public int revivesAtStart;
-
-		public int revivesUsed;
-
-		public int teaAtStart;
-
-		public int teaUsed;
-
-		public int sushiAtStart;
-
-		public int sushiUsed;
-
-		public bool shouldShowRateMeDialog;
-
-		public bool shouldAwardMysteryBox;
-
-		public WaveManager.WaveType waveTypePlayed;
-
-		public Data()
-		{
-			loot = new List<LootEntry>();
-		}
-
-		public void AddLoot(string id, int num, ECollectableType? presentType = null)
-		{
-			if (num <= 0)
-			{
-				return;
-			}
-			if (!presentType.HasValue || presentType.Value < ECollectableType.presentA || presentType.Value > ECollectableType.presentD)
-			{
-				presentType = null;
-			}
-			switch (CashIn.GetType(id))
-			{
-			case CashIn.ItemType.Unknown:
-				return;
-			case CashIn.ItemType.Gems:
-				id = "gems";
-				break;
-			case CashIn.ItemType.Coins:
-				id = "coins";
-				break;
-			case CashIn.ItemType.Balls:
-				id = "balls";
-				break;
-			}
-			if (!presentType.HasValue)
-			{
-				foreach (LootEntry item in loot)
-				{
-					if (item.id == id && !item.presentType.HasValue)
-					{
-						item.num += num;
-						return;
-					}
-				}
-			}
-			LootEntry lootEntry = new LootEntry();
-			lootEntry.id = id;
-			lootEntry.num = num;
-			lootEntry.presentType = presentType;
-			loot.Add(lootEntry);
-		}
+		public List<StoreData.Item> previousStoreItems;
 	}
 
-	public Data data;
+	public Stats stats;
 
-	public PlayStatistics()
+	public void ResetStats(int forWave)
 	{
-		Reset();
-	}
-
-	public void Reset()
-	{
-		data = new Data();
-		data.revivesAtStart = Singleton<Profile>.Instance.GetNumPotions("revivePotion");
-		data.teaAtStart = Singleton<Profile>.Instance.GetNumPotions("leadershipPotion");
-		data.sushiAtStart = Singleton<Profile>.Instance.GetNumPotions("healthPotion");
+		stats = default(Stats);
+		stats.previousStoreItems = StoreAvailability.GetList();
+		stats.lastWavePlayed = forWave;
+		stats.lastWaveLevel = Singleton<Profile>.instance.GetWaveLevel(forWave);
+		stats.zombieModeStartedUnlocked = Singleton<Profile>.instance.zombieModeUnlocked;
 	}
 }

@@ -5,4 +5,4 @@ NetworkManager:
   m_ObjectHideFlags: 0
   m_DebugLevel: 0
   m_Sendrate: 15
-  m_AssetToPrefab: {}
+  m_AssetToPrefab: []

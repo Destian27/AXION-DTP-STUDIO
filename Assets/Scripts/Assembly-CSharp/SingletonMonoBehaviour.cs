@@ -1,42 +1,29 @@
 using System;
 using UnityEngine;
 
-public class SingletonMonoBehaviour<T> : MonoBehaviour where T : SingletonMonoBehaviour<T>
+public class SingletonMonoBehaviour<T> : MonoBehaviour where T : Component
 {
-	private static SingletonMonoBehaviour<T> uniqueInstance;
+	private static T mUniqueInstance;
 
-	public static T Instance
+	public static T instance
 	{
 		get
 		{
-			if (!Exists)
+			if ((UnityEngine.Object)mUniqueInstance == (UnityEngine.Object)null)
 			{
+				GameObject gameObject = new GameObject("SingletonMonoBehaviour", typeof(T));
+				mUniqueInstance = gameObject.GetComponent<T>();
+				UnityEngine.Object.DontDestroyOnLoad(gameObject);
 			}
-			return (T)uniqueInstance;
+			return mUniqueInstance;
 		}
 	}
 
-	public static bool Exists { get; private set; }
-
-	protected virtual void Awake()
+	public SingletonMonoBehaviour()
 	{
-		if (uniqueInstance == null)
+		if ((UnityEngine.Object)mUniqueInstance != (UnityEngine.Object)null)
 		{
-			uniqueInstance = this;
-			Exists = true;
-		}
-		else if (uniqueInstance != this)
-		{
-			throw new InvalidOperationException("Cannot have two instances of a SingletonMonoBehaviour : " + typeof(T).ToString() + ".");
-		}
-	}
-
-	protected virtual void OnDestroy()
-	{
-		if (uniqueInstance == this)
-		{
-			Exists = false;
-			uniqueInstance = null;
+			throw new InvalidOperationException("Cannot manually instantiate a Singleton<> class.");
 		}
 	}
 }

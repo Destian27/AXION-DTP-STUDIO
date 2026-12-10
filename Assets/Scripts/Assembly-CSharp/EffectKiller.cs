@@ -2,143 +2,101 @@ using UnityEngine;
 
 public class EffectKiller : MonoBehaviour
 {
+	public bool deleteWhenAllChildrenDead = true;
+
+	public float autoDeleteAfterTime;
+
+	public bool letParticlesFinishForTimedDelete;
+
 	private bool mHadChildren;
 
-	private bool mHadEffects;
+	private bool mStoppedParticleEmits;
 
 	private ParticleEmitter[] mEmitters;
 
-	private ParticleSystem[] mParticleSystems;
-
-	private Vector3 mOriginalScale = Vector3.one;
-
-	public GameObjectPool effectPool { get; set; }
-
-	public float maxLifetime { get; set; }
-
-	private void Awake()
-	{
-		effectPool = GameObjectPool.DefaultObjectPool;
-		mOriginalScale = base.gameObject.transform.localScale;
-	}
-
 	private void Start()
 	{
-		mParticleSystems = GetComponentsInChildren<ParticleSystem>();
-		mEmitters = GetComponentsInChildren<ParticleEmitter>();
 		mHadChildren = base.transform.GetChildCount() > 0;
-		mHadEffects = mParticleSystems.Length > 0 || mEmitters.Length > 0;
-	}
-
-	public void Cleanup()
-	{
-		ParticleEmitter[] array = mEmitters;
-		foreach (ParticleEmitter particleEmitter in array)
+		if (autoDeleteAfterTime > 0f)
 		{
-			if (!(particleEmitter == null))
+			if (!letParticlesFinishForTimedDelete)
 			{
-				particleEmitter.emit = false;
+				Object.Destroy(base.gameObject, autoDeleteAfterTime);
 			}
-		}
-		base.gameObject.transform.parent = null;
-		base.gameObject.transform.localScale = mOriginalScale;
-		if (effectPool != null)
-		{
-			effectPool.Release(base.gameObject);
+			else
+			{
+				mEmitters = GetComponentsInChildren<ParticleEmitter>();
+				if (mEmitters.Length == 0)
+				{
+					letParticlesFinishForTimedDelete = false;
+					Object.Destroy(base.gameObject, autoDeleteAfterTime);
+				}
+			}
 		}
 		else
 		{
-			Object.Destroy(base.gameObject);
+			letParticlesFinishForTimedDelete = false;
 		}
-	}
-
-	private void StopEmitting()
-	{
-		ParticleEmitter[] array = mEmitters;
-		foreach (ParticleEmitter particleEmitter in array)
+		if (!mHadChildren && !letParticlesFinishForTimedDelete)
 		{
-			if (!(particleEmitter == null))
-			{
-				particleEmitter.emit = false;
-			}
-		}
-		ParticleSystem[] array2 = mParticleSystems;
-		foreach (ParticleSystem particleSystem in array2)
-		{
-			if (!(particleSystem == null))
-			{
-				particleSystem.Stop();
-			}
+			base.enabled = false;
 		}
 	}
 
 	private void Update()
 	{
-		if (maxLifetime > 0f)
-		{
-			maxLifetime -= Time.deltaTime;
-			if (maxLifetime <= 0f)
-			{
-				if (mHadEffects)
-				{
-					StopEmitting();
-					return;
-				}
-				Cleanup();
-			}
-		}
 		if (mHadChildren && base.transform.GetChildCount() <= 0)
 		{
-			Cleanup();
+			Object.Destroy(base.gameObject);
 		}
-		else if (!mHadEffects)
+		if (!letParticlesFinishForTimedDelete)
 		{
 			return;
 		}
-		bool flag = false;
-		ParticleSystem[] array = mParticleSystems;
-		foreach (ParticleSystem particleSystem in array)
+		if (autoDeleteAfterTime > 0f)
 		{
-			if (particleSystem != null && particleSystem.IsAlive())
-			{
-				flag = true;
-				break;
-			}
+			autoDeleteAfterTime -= Time.deltaTime;
 		}
-		if (flag)
+		if (!(autoDeleteAfterTime <= 0f))
 		{
 			return;
 		}
-		bool flag2 = false;
-		if (mEmitters != null)
+		if (mStoppedParticleEmits)
 		{
-			ParticleEmitter[] array2 = mEmitters;
-			foreach (ParticleEmitter particleEmitter in array2)
+			bool flag = false;
+			if (mEmitters != null)
 			{
-				if (!(particleEmitter == null) && particleEmitter.particleCount > 0)
+				ParticleEmitter[] array = mEmitters;
+				foreach (ParticleEmitter particleEmitter in array)
 				{
-					flag2 = true;
+					if (!(particleEmitter == null))
+					{
+						particleEmitter.emit = false;
+						if (particleEmitter.particleCount > 0)
+						{
+							flag = true;
+						}
+					}
 				}
 			}
+			if (!flag)
+			{
+				Object.Destroy(base.gameObject);
+			}
+			return;
 		}
-		if (!flag2)
+		mStoppedParticleEmits = true;
+		if (mEmitters == null)
 		{
-			Cleanup();
+			return;
 		}
-	}
-
-	public static EffectKiller AddKiller(GameObject effect, GameObjectPool effectPool)
-	{
-		if (effect == null)
+		ParticleEmitter[] array2 = mEmitters;
+		foreach (ParticleEmitter particleEmitter2 in array2)
 		{
-			return null;
+			if (particleEmitter2 != null)
+			{
+				particleEmitter2.emit = false;
+			}
 		}
-		EffectKiller effectKiller = effect.GetComponent<EffectKiller>();
-		if (effectKiller == null)
-		{
-			effectKiller = effect.AddComponent<EffectKiller>();
-		}
-		effectKiller.effectPool = effectPool;
-		return effectKiller;
 	}
 }

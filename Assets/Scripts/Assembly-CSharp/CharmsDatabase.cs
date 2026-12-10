@@ -2,63 +2,17 @@ using System.Collections.Generic;
 
 public class CharmsDatabase : Singleton<CharmsDatabase>
 {
-	private List<DataBundleRecordHandle<CharmSchema>> mData;
+	private SDFTreeNode mData;
 
-	private Dictionary<string, List<string>> mAllIDs = new Dictionary<string, List<string>>();
+	private Dictionary<string, string[]> mAllIDs = new Dictionary<string, string[]>();
 
-	public static string UdamanTableName
+	public List<string> allIDs;
+
+	public string[] allIDsForActivePlayMode
 	{
 		get
 		{
-			return "Charms";
-		}
-	}
-
-	public List<string> allIDsForActivePlayMode
-	{
-		get
-		{
-			return GetIDsForPlayMode(GetCharmsPlayMode());
-		}
-	}
-
-	public CharmSchema this[string charmID]
-	{
-		get
-		{
-			DataBundleRecordHandle<CharmSchema> dataBundleRecordHandle = mData.Find((DataBundleRecordHandle<CharmSchema> c) => c.Data.id.Equals(charmID));
-			return (dataBundleRecordHandle == null) ? null : dataBundleRecordHandle.Data;
-		}
-	}
-
-	public List<CharmSchema> AllPlayerAvailableCharms
-	{
-		get
-		{
-			List<CharmSchema> list = new List<CharmSchema>();
-			List<string> list2 = allIDsForActivePlayMode;
-			foreach (string item in list2)
-			{
-				list.Add(this[item]);
-			}
-			return list;
-		}
-	}
-
-	public IEnumerable<CharmSchema> AllCharmsForActivePlayMode
-	{
-		get
-		{
-			List<CharmSchema> list = new List<CharmSchema>();
-			List<string> list2 = allIDsForActivePlayMode;
-			foreach (DataBundleRecordHandle<CharmSchema> mDatum in mData)
-			{
-				if (list2.Contains(mDatum.Data.id))
-				{
-					list.Add(mDatum.Data);
-				}
-			}
-			return list;
+			return GetIDsForPlayMode(Singleton<PlayModesManager>.instance.selectedMode);
 		}
 	}
 
@@ -66,45 +20,28 @@ public class CharmsDatabase : Singleton<CharmsDatabase>
 	{
 		ResetCachedData();
 		CacheSimpleIDList();
+		SingletonMonoBehaviour<ResourcesManager>.instance.onInvalidateCache += ResetCachedData;
 	}
 
 	public void ResetCachedData()
 	{
-		mData = new List<DataBundleRecordHandle<CharmSchema>>();
-		if (DataBundleRuntime.Instance == null || !DataBundleRuntime.Instance.Initialized)
-		{
-			return;
-		}
-		foreach (string item in DataBundleRuntime.Instance.EnumerateRecordKeys(typeof(CharmSchema), UdamanTableName))
-		{
-			DataBundleRecordHandle<CharmSchema> dataBundleRecordHandle = new DataBundleRecordHandle<CharmSchema>(UdamanTableName, item);
-			dataBundleRecordHandle.Data.Initialize(UdamanTableName);
-			mData.Add(dataBundleRecordHandle);
-		}
+		mData = SingletonMonoBehaviour<ResourcesManager>.instance.Open("Registry/Charms");
 		CacheSimpleIDList();
 	}
 
-	private string GetCharmsPlayMode()
-	{
-		if (string.IsNullOrEmpty(Singleton<Profile>.Instance.playModeSubSection))
-		{
-			return "classic";
-		}
-		return Singleton<Profile>.Instance.playModeSubSection;
-	}
-
-	public List<string> GetIDsForPlayMode(string playmode)
+	public string[] GetIDsForPlayMode(string playmode)
 	{
 		return mAllIDs[playmode];
 	}
 
 	public bool Contains(string id)
 	{
-		foreach (KeyValuePair<string, List<string>> mAllID in mAllIDs)
+		foreach (KeyValuePair<string, string[]> mAllID in mAllIDs)
 		{
-			foreach (string item in mAllID.Value)
+			string[] value = mAllID.Value;
+			foreach (string strA in value)
 			{
-				if (string.Compare(item, id, true) == 0)
+				if (string.Compare(strA, id, true) == 0)
 				{
 					return true;
 				}
@@ -113,49 +50,74 @@ public class CharmsDatabase : Singleton<CharmsDatabase>
 		return false;
 	}
 
-	public void LoadFrontEndData()
+	public string GetAttribute(string charmID, string attributeName)
 	{
-		foreach (DataBundleRecordHandle<CharmSchema> mDatum in mData)
+		SDFTreeNode sDFTreeNode = mData.to(charmID);
+		if (sDFTreeNode == null)
 		{
-			mDatum.Load(DataBundleResourceGroup.FrontEnd, false, null);
+			return string.Empty;
 		}
+		if (!sDFTreeNode.hasAttribute(attributeName))
+		{
+			return string.Empty;
+		}
+		return Singleton<Localizer>.instance.Parse(sDFTreeNode[attributeName]);
 	}
 
-	public void LoadInGameData(string id, bool unloadUnused)
+	public string GetAttribute(string charmID, string subSection, string attributeName)
 	{
-		foreach (DataBundleRecordHandle<CharmSchema> mDatum in mData)
+		SDFTreeNode sDFTreeNode = mData.to(charmID);
+		if (sDFTreeNode == null)
 		{
-			if (string.Equals(id, mDatum.Data.id))
-			{
-				mDatum.Load(DataBundleResourceGroup.InGame, true, null);
-			}
-			else if (unloadUnused)
-			{
-				mDatum.Unload();
-			}
+			return string.Empty;
 		}
-	}
-
-	public void UnloadData()
-	{
-		foreach (DataBundleRecordHandle<CharmSchema> mDatum in mData)
+		sDFTreeNode = sDFTreeNode.to(subSection);
+		if (sDFTreeNode == null)
 		{
-			mDatum.Unload();
+			return string.Empty;
 		}
+		if (!sDFTreeNode.hasAttribute(attributeName))
+		{
+			return string.Empty;
+		}
+		return Singleton<Localizer>.instance.Parse(sDFTreeNode[attributeName]);
 	}
 
 	private void CacheSimpleIDList()
 	{
-		mAllIDs.Clear();
-		foreach (DataBundleRecordHandle<CharmSchema> mDatum in mData)
+		SDFTreeNode sDFTreeNode = mData.to("All");
+		List<string> list = new List<string>();
+		for (int i = 0; sDFTreeNode.hasAttribute(i); i++)
 		{
-			List<string> value = null;
-			if (!mAllIDs.TryGetValue(mDatum.Data.playmode.Key, out value))
+			list.Add(sDFTreeNode[i]);
+		}
+		allIDs = list;
+		mAllIDs.Clear();
+		foreach (string item in list)
+		{
+			string text = mData.to(item)["playmode"];
+			if (mAllIDs.ContainsKey(text))
 			{
-				value = new List<string>();
-				mAllIDs.Add(mDatum.Data.playmode.Key, value);
+				continue;
 			}
-			value.Add(mDatum.Data.id);
+			int num = 0;
+			foreach (string item2 in list)
+			{
+				if (text == mData.to(item2)["playmode"])
+				{
+					num++;
+				}
+			}
+			int num2 = 0;
+			string[] array = new string[num];
+			foreach (string item3 in list)
+			{
+				if (text == mData.to(item3)["playmode"])
+				{
+					array[num2++] = item3;
+				}
+			}
+			mAllIDs.Add(text, array);
 		}
 	}
 }

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 public class ChaptersDatabase : Singleton<ChaptersDatabase>
 {
-	private TextDBSchema[] mChapters;
+	private SDFTreeNode mChapters;
 
 	private string[] mCachedChaptersIDs;
 
@@ -19,6 +19,7 @@ public class ChaptersDatabase : Singleton<ChaptersDatabase>
 	public ChaptersDatabase()
 	{
 		Init();
+		SingletonMonoBehaviour<ResourcesManager>.instance.onInvalidateCache += ResetCachedData;
 	}
 
 	public void ResetCachedData()
@@ -28,8 +29,12 @@ public class ChaptersDatabase : Singleton<ChaptersDatabase>
 
 	public string GetAttribute(string chapterID, string attribute)
 	{
-		string key = TextDBSchema.ChildKey(chapterID, attribute);
-		return mChapters.GetString(key);
+		SDFTreeNode sDFTreeNode = mChapters.to(chapterID);
+		if (sDFTreeNode == null)
+		{
+			return string.Empty;
+		}
+		return sDFTreeNode[attribute];
 	}
 
 	public int[] GetWavesRange(string chapterID)
@@ -46,14 +51,14 @@ public class ChaptersDatabase : Singleton<ChaptersDatabase>
 	private void Init()
 	{
 		mCachedWaveRanges = new Dictionary<string, int[]>();
-		if (DataBundleRuntime.Instance != null && DataBundleRuntime.Instance.Initialized)
+		mChapters = SingletonMonoBehaviour<ResourcesManager>.instance.Open("Registry/Chapters");
+		SDFTreeNode sDFTreeNode = mChapters.to("all");
+		mCachedChaptersIDs = new string[sDFTreeNode.attributeCount];
+		for (int i = 0; i < sDFTreeNode.attributeCount; i++)
 		{
-			mChapters = DataBundleUtils.InitializeRecords<TextDBSchema>("Chapters");
-			int num = DynamicEnum.Count("Chapters");
-			mCachedChaptersIDs = new string[num];
-			for (int i = 0; i < num; i++)
+			if (sDFTreeNode.hasAttribute(i))
 			{
-				mCachedChaptersIDs[i] = mChapters.GetString(TextDBSchema.LevelKey("all", i));
+				mCachedChaptersIDs[i] = sDFTreeNode[i];
 			}
 		}
 	}
@@ -61,17 +66,20 @@ public class ChaptersDatabase : Singleton<ChaptersDatabase>
 	private int[] GetWaveRange(string chapterID)
 	{
 		int[] array = new int[2];
-		string key = TextDBSchema.ChildKey(chapterID, "wavesRange");
-		string[] array2 = mChapters.GetString(key).Split(',');
-		if (array2.Length == 2)
+		SDFTreeNode sDFTreeNode = mChapters.to(chapterID);
+		if (sDFTreeNode != null)
 		{
-			for (int i = 0; i < 2; i++)
+			string[] array2 = sDFTreeNode["wavesRange"].Split(',');
+			if (array2.Length == 2)
 			{
-				if (!int.TryParse(array2[i], out array[i]))
+				for (int i = 0; i < 2; i++)
 				{
-					array[0] = 0;
-					array[1] = 0;
-					break;
+					if (!int.TryParse(array2[i], out array[i]))
+					{
+						array[0] = 0;
+						array[1] = 0;
+						break;
+					}
 				}
 			}
 		}

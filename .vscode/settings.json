@@ -54,5 +54,5 @@
         "Temp/":true
     },
     "dotnet.preferCSharpExtension": true,
-    "dotnet.defaultSolution": "Samurai-Vs-Zombies-2.sln"
+    "dotnet.defaultSolution": "Samurai-Vs-Zombies-DTP-1.sln"
 }

@@ -1,5 +1,5 @@
-using System;
 using System.Collections.Generic;
+using Debug = UnityEngine.Debug;
 
 public class PlayModesManager : Singleton<PlayModesManager>
 {
@@ -11,21 +11,13 @@ public class PlayModesManager : Singleton<PlayModesManager>
 
 	private string mModeID;
 
-	private PlayModeSchema[] mData;
+	private SDFTreeNode mData;
 
-	private PlayModeSchema mSelectedModeData;
+	private SDFTreeNode mSelectedModeData;
 
 	private List<KeyValuePair<string, string>> mPathSubstitutions = new List<KeyValuePair<string, string>>();
 
 	private GameDirection mGameDirection;
-
-	public static string UdamanTableName
-	{
-		get
-		{
-			return "PlayModes";
-		}
-	}
 
 	public string selectedMode
 	{
@@ -39,12 +31,13 @@ public class PlayModesManager : Singleton<PlayModesManager>
 			{
 				mModeID = value;
 				ReloadData();
-				Singleton<Profile>.Instance.PostLoadSyncing();
+				Singleton<Profile>.instance.PostLoadSyncing();
+				SingletonMonoBehaviour<ResourcesManager>.instance.BroadcastCacheReload();
 			}
 		}
 	}
 
-	public PlayModeSchema selectedModeData
+	public SDFTreeNode selectedModeData
 	{
 		get
 		{
@@ -52,11 +45,11 @@ public class PlayModesManager : Singleton<PlayModesManager>
 		}
 	}
 
-	public PlayModeSchema[] allModes
+	public SDFChildEnumerator allModes
 	{
 		get
 		{
-			return mData;
+			return mData.childs;
 		}
 	}
 
@@ -64,7 +57,7 @@ public class PlayModesManager : Singleton<PlayModesManager>
 	{
 		get
 		{
-			return mSelectedModeData.revivePotion.Key;
+			return mSelectedModeData["revivePotionID"];
 		}
 	}
 
@@ -76,17 +69,16 @@ public class PlayModesManager : Singleton<PlayModesManager>
 		}
 	}
 
-	public bool Attacking { get; set; }
-
 	public PlayModesManager()
 	{
 		mModeID = "classic";
 		ReloadData();
+		SingletonMonoBehaviour<ResourcesManager>.instance.onInvalidateCache += ReloadData;
 	}
 
-	public PlayModeSchema GetModeData(string id)
+	public SDFTreeNode GetModeData(string id)
 	{
-		return Array.Find(mData, (PlayModeSchema m) => m.id.Key == id);
+		return mData.to(id);
 	}
 
 	public string ApplyPathSubstitutions(string path)
@@ -101,40 +93,56 @@ public class PlayModesManager : Singleton<PlayModesManager>
 		return path;
 	}
 
+	public bool CheckFlag(string flagID)
+	{
+		string text = mSelectedModeData[flagID];
+		if (text == null || text == string.Empty)
+		{
+			return false;
+		}
+		return SUILayoutConv.GetBool(text);
+	}
+
 	private void ReloadData()
 	{
-		if (DataBundleRuntime.Instance != null && DataBundleRuntime.Instance.Initialized)
+		mData = SingletonMonoBehaviour<ResourcesManager>.instance.Open("Registry/PlayModes", false);
+		mSelectedModeData = mData.to(mModeID);
+		if (mSelectedModeData == null)
 		{
-			mData = DataBundleUtils.InitializeRecords<PlayModeSchema>(UdamanTableName);
-			PlayModeSchema[] array = mData;
-			foreach (PlayModeSchema playModeSchema in array)
-			{
-				playModeSchema.Initialize(UdamanTableName);
-			}
-			mSelectedModeData = GetModeData(mModeID);
-			if (mSelectedModeData == null)
-			{
-				mSelectedModeData = mData[0];
-			}
-			InitPathSubstitutions();
-			DetermineGameDirection();
+			Debug.Log("WARNING: Unknown play mode: " + mModeID);
+			mSelectedModeData = new SDFTreeNode();
 		}
+		InitPathSubstitutions();
+		DetermineGameDirection();
 	}
 
 	private void InitPathSubstitutions()
 	{
 		mPathSubstitutions.Clear();
+		if (!mSelectedModeData.hasChild("pathSubstitutions"))
+		{
+			return;
+		}
+		foreach (KeyValuePair<string, string> attribute in mSelectedModeData.to("pathSubstitutions").attributes)
+		{
+			string[] array = attribute.Value.Split(':');
+			if (array.Length != 2)
+			{
+				Debug.Log("WARNING: wrong path substitution: " + attribute.Value);
+				continue;
+			}
+			KeyValuePair<string, string> item = new KeyValuePair<string, string>(array[0].Trim(), array[1].Trim());
+			mPathSubstitutions.Add(item);
+		}
 	}
 
-	public void DetermineGameDirection()
+	private void DetermineGameDirection()
 	{
-		if (Singleton<Profile>.Instance.inVSMultiplayerWave && Attacking)
+		mGameDirection = GameDirection.LeftToRight;
+		string strA = mSelectedModeData["gameDirection"];
+		if (string.Compare(strA, "RightToLeft", true) == 0)
 		{
 			mGameDirection = GameDirection.RightToLeft;
-		}
-		else
-		{
-			mGameDirection = (mSelectedModeData.rightToLeft ? GameDirection.RightToLeft : GameDirection.LeftToRight);
 		}
 	}
 }

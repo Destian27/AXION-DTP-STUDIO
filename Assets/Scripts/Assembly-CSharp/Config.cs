@@ -1,8 +1,8 @@
 public class Config : Singleton<Config>
 {
-	private TextDBSchema[] mData;
+	private SDFTreeNode mData;
 
-	public TextDBSchema[] data
+	public SDFTreeNode root
 	{
 		get
 		{
@@ -13,13 +13,11 @@ public class Config : Singleton<Config>
 	public Config()
 	{
 		ResetCachedData();
+		SingletonMonoBehaviour<ResourcesManager>.instance.onInvalidateCache += ResetCachedData;
 	}
 
 	public void ResetCachedData()
 	{
-		if (DataBundleRuntime.Instance != null && DataBundleRuntime.Instance.Initialized)
-		{
-			mData = DataBundleUtils.InitializeRecords<TextDBSchema>("Config");
-		}
+		mData = SingletonMonoBehaviour<ResourcesManager>.instance.Open("Registry/Config");
 	}
 }

@@ -14,18 +14,7 @@ public class SDFTreeNode
 		{
 			try
 			{
-				int num = attribName.IndexOf('/');
-				if (num < 0)
-				{
-					return mAttributes[key(attribName)];
-				}
-				string path = attribName.Substring(0, num);
-				string attribName2 = attribName.Substring(num + 1);
-				SDFTreeNode sDFTreeNode = to(path);
-				if (sDFTreeNode != null)
-				{
-					return sDFTreeNode[attribName2];
-				}
+				return mAttributes[attribName.ToLower()];
 			}
 			catch
 			{
@@ -34,30 +23,14 @@ public class SDFTreeNode
 		}
 		set
 		{
-			int num = attribName.IndexOf('/');
-			if (num >= 0)
+			attribName = attribName.ToLower();
+			if (mAttributes.ContainsKey(attribName))
 			{
-				string path = attribName.Substring(0, num);
-				string attribName2 = attribName.Substring(num + 1);
-				SDFTreeNode sDFTreeNode = to(path);
-				if (sDFTreeNode == null)
-				{
-					sDFTreeNode = new SDFTreeNode();
-					mChilds.Add(path, sDFTreeNode);
-				}
-				sDFTreeNode[attribName2] = value;
+				mAttributes[attribName] = value;
 			}
 			else
 			{
-				attribName = key(attribName);
-				if (mAttributes.ContainsKey(attribName))
-				{
-					mAttributes[attribName] = value;
-				}
-				else
-				{
-					mAttributes.Add(attribName, value);
-				}
+				mAttributes.Add(attribName, value);
 			}
 		}
 	}
@@ -106,14 +79,9 @@ public class SDFTreeNode
 		}
 	}
 
-	private static string key(string k)
-	{
-		return k.ToLower();
-	}
-
 	public bool hasChild(string childName)
 	{
-		return mChilds.ContainsKey(key(childName));
+		return mChilds.ContainsKey(childName.ToLower());
 	}
 
 	public bool hasChild(int val)
@@ -123,7 +91,7 @@ public class SDFTreeNode
 
 	public bool hasAttribute(string attributeName)
 	{
-		return mAttributes.ContainsKey(key(attributeName));
+		return mAttributes.ContainsKey(attributeName.ToLower());
 	}
 
 	public bool hasAttribute(int listIndex)
@@ -142,7 +110,7 @@ public class SDFTreeNode
 		{
 			return null;
 		}
-		path = key(path.Trim());
+		path = path.Trim().ToLower();
 		if (path.Length == 0)
 		{
 			return null;
@@ -152,7 +120,7 @@ public class SDFTreeNode
 
 	public void SetChild(string childName, SDFTreeNode node)
 	{
-		childName = key(childName);
+		childName = childName.ToLower();
 		if (mChilds.ContainsKey(childName))
 		{
 			mChilds[childName] = node;
@@ -201,7 +169,7 @@ public class SDFTreeNode
 		}
 		foreach (string mFileLink in mFileLinks)
 		{
-			SDFTreeNode sDFTreeNode = SDFTree.LoadFromResources(mFileLink);
+			SDFTreeNode sDFTreeNode = SingletonMonoBehaviour<ResourcesManager>.instance.Open(mFileLink);
 			if (sDFTreeNode != null)
 			{
 				MergeFrom(sDFTreeNode);

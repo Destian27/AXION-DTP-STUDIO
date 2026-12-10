@@ -1,79 +1,74 @@
 using UnityEngine;
 
-public class HUDHealthBar : UIHandlerComponent
+public class HUDHealthBar
 {
-	private Color mStartupColor;
+	private const float kHealthChangeSpeed = 1f;
 
-	private GluiSprite mPortrait;
+	private SUISprite mBarSprite;
 
-	private GluiMeter mMeter;
+	private float mCurrentDisplayedHealth;
 
-	private Hero mObservedChar;
+	private Character mObservedCharacter;
 
-	private bool mPortraitSet;
+	private bool mObservedCharacterIsHero;
 
-	public HUDHealthBar(GameObject uiParent, Hero charToObserve)
+	public Character observedCharacter
 	{
-		mMeter = uiParent.FindChildComponent<GluiMeter>("Meter_Life");
-		mStartupColor = mMeter.Color;
-		mObservedChar = charToObserve;
-		mPortrait = uiParent.FindChildComponent<GluiSprite>("Swap_HeroPortrait");
-	}
-
-	public void Update(bool updateExpensiveVisuals)
-	{
-		TrySetPortrait();
-		float mountedHealth = mObservedChar.mountedHealth;
-		if (mountedHealth > 0f)
+		get
 		{
-			mMeter.Value = mountedHealth / mObservedChar.mountedHealthMax;
-			mMeter.Color = Color.cyan;
+			return mObservedCharacter;
 		}
-		else
+		set
 		{
-			UpdateHealthThreshold();
+			mObservedCharacter = value;
+			mCurrentDisplayedHealth = value.health;
+			mObservedCharacterIsHero = mObservedCharacter is Hero;
+			UpdateBarLengthAndColor();
 		}
 	}
 
-	public bool OnUIEvent(string eventID)
+	public HUDHealthBar(SUISprite barSprite)
+	{
+		mBarSprite = barSprite;
+	}
+
+	public void Update()
+	{
+		if (mObservedCharacter != null)
+		{
+			UpdateHealthChangeEasing();
+			UpdateBarLengthAndColor();
+		}
+	}
+
+	public bool IsTouchZone(Vector2 pos)
 	{
 		return false;
 	}
 
-	public void OnPause(bool pause)
+	private void UpdateHealthChangeEasing()
 	{
+		if (mCurrentDisplayedHealth > mObservedCharacter.health)
+		{
+			mCurrentDisplayedHealth = Mathf.Max(mObservedCharacter.health, mCurrentDisplayedHealth - Time.deltaTime / 1f * mObservedCharacter.maxHealth);
+		}
+		else if (mCurrentDisplayedHealth < mObservedCharacter.health)
+		{
+			mCurrentDisplayedHealth = Mathf.Min(mObservedCharacter.health, mCurrentDisplayedHealth + Time.deltaTime / 1f * mObservedCharacter.maxHealth);
+		}
 	}
 
-	private void TrySetPortrait()
+	private void UpdateBarLengthAndColor()
 	{
-		if (!mPortraitSet && WeakGlobalMonoBehavior<HUDSharedHeroPortrait>.Instance != null)
+		if (mObservedCharacterIsHero)
 		{
-			Texture2D texture = WeakGlobalMonoBehavior<HUDSharedHeroPortrait>.Instance.Texture;
-			if (texture != null)
+			string healthBarFileToUse = ((Hero)mObservedCharacter).healthBarFileToUse;
+			if (mBarSprite.texture != healthBarFileToUse)
 			{
-				mPortrait.Texture = texture;
-				mPortraitSet = true;
+				mBarSprite.texture = healthBarFileToUse;
 			}
 		}
-	}
-
-	private void UpdateHealthThreshold()
-	{
-		float health = mObservedChar.health;
-		float value = health / mObservedChar.maxHealth;
-		mMeter.Value = value;
-		float num = mObservedChar.maxHealth / 3f;
-		if (health <= num)
-		{
-			mMeter.Color = Color.red;
-		}
-		else if (health <= num * 2f)
-		{
-			mMeter.Color = Color.yellow;
-		}
-		else
-		{
-			mMeter.Color = mStartupColor;
-		}
+		float x = mCurrentDisplayedHealth / mObservedCharacter.maxHealth;
+		mBarSprite.scale = new Vector2(x, 1f);
 	}
 }

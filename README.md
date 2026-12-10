@@ -1,18 +1,7 @@
-# Samurai vs Zombie DTP 2
+# Samurai vs Zombie DTP 1
 
-Package: `com.dtp.samuraivszombie` · Min SDK 24 · Target SDK 35 · Unity 6000.0.47f1
+Package: `com.dtp.samuraivszombiedtp1` · Min SDK 24 (Android 7.0+) · Target SDK 35 · Unity 6000.0.47f1 · IL2CPP · ARMv7 + ARM64 · OpenGL ES 3
 
-Build APK: GitHub Actions → "Build Android DTP 2" → Run workflow (butuh secret UNITY_LICENSE, UNITY_EMAIL, UNITY_PASSWORD).
+Build APK lewat Unity Cloud (Build Automation): pilih Unity 6000.0.47f1, target Android, jangan centang App Bundle (AAB) supaya hasilnya APK.
 
-## Controls (Configurable)
-
-## Controls (Configurable)
-|Control|Bind(s)|Default Key(s)|
-|-------|----|--------------|
-|Move Left|Move Left|`A`, `Left Arrow`|
-|Move Right|Move Right|`D`, `Right Arrow`|
-|Spawn Ally|Spawn Ally `X`|`1`, `2`, `3`, `4`, `5`|
-|Pause / Back|Pause|`Escape`, `Return/Enter`|
-|Attack|Attack|Space/Mouse 0|
-|Upgrade Leadership|Upgrade Leadership|`Q`, `Left Shift`|
-|Use Ability|Ability `X`|`E`, `R`, `T`, `Y`|
+Tanda tangan tetap (opsional, untuk build lokal / CI): `Keystore/dtp.keystore` dipakai oleh `Assets/Editor/CIBuild.cs` (`CIBuild.BuildAndroid`).

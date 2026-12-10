@@ -13,7 +13,7 @@ using UnityEngine;
 public static class CIBuild
 {
     private const string DefaultOutputDir = "build/Android";
-    private const string DefaultName = "SamuraiVsZombieDTP2";
+    private const string DefaultName = "SamuraiVsZombieDTP1";
 
     public static void BuildAndroid()
     {
@@ -90,7 +90,7 @@ public static class CIBuild
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64;
         PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
         PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 });
-        PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, "com.dtp.samuraivszombie");
+        PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, "com.dtp.samuraivszombiedtp1");
 
         // Tanda tangan tetap -> APK versi baru bisa menimpa versi lama tanpa "aplikasi tidak terinstal".
         string ksPath = Environment.GetEnvironmentVariable("ANDROID_KEYSTORE_PATH");

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 public class ProceduralShaderManager : WeakGlobalInstance<ProceduralShaderManager>
@@ -13,16 +12,16 @@ public class ProceduralShaderManager : WeakGlobalInstance<ProceduralShaderManage
 
 	public void update()
 	{
-		int num = 0;
-		while (num < mEvents.Count)
+		for (int i = 0; i < mEvents.Count; i++)
 		{
-			if (mEvents[num].shouldDie)
+			if (mEvents[i].shouldDie)
 			{
-				mEvents.RemoveAt(num);
-				continue;
+				mEvents.RemoveAt(i);
 			}
-			mEvents[num].resetToBaseValues();
-			num++;
+			else
+			{
+				mEvents[i].resetToBaseValues();
+			}
 		}
 		foreach (ShaderEvent mEvent in mEvents)
 		{
@@ -32,31 +31,6 @@ public class ProceduralShaderManager : WeakGlobalInstance<ProceduralShaderManage
 
 	public static void postShaderEvent(ShaderEvent shaderEvent)
 	{
-		if (WeakGlobalInstance<ProceduralShaderManager>.Instance != null)
-		{
-			WeakGlobalInstance<ProceduralShaderManager>.Instance.mEvents.Add(shaderEvent);
-		}
-	}
-
-	public static void StopShaderEvents(Predicate<ShaderEvent> shouldStop)
-	{
-		if (WeakGlobalInstance<ProceduralShaderManager>.Instance == null || shouldStop == null)
-		{
-			return;
-		}
-		int num = 0;
-		while (num < WeakGlobalInstance<ProceduralShaderManager>.Instance.mEvents.Count)
-		{
-			ShaderEvent shaderEvent = WeakGlobalInstance<ProceduralShaderManager>.Instance.mEvents[num];
-			if (shouldStop(shaderEvent))
-			{
-				shaderEvent.resetToBaseValues();
-				WeakGlobalInstance<ProceduralShaderManager>.Instance.mEvents.RemoveAt(num);
-			}
-			else
-			{
-				num++;
-			}
-		}
+		WeakGlobalInstance<ProceduralShaderManager>.instance.mEvents.Add(shaderEvent);
 	}
 }

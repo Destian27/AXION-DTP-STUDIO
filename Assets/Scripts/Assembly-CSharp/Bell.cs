@@ -3,13 +3,9 @@ using UnityEngine;
 
 public class Bell
 {
-	private DataBundleRecordHandle<CharacterSchema> resourceHandle;
-
 	private GameObject mBellRinger;
 
 	private CharacterModelController mBellRingerController;
-
-	private GameObject mBell;
 
 	private int mBellLevel;
 
@@ -19,135 +15,90 @@ public class Bell
 
 	private float mAttackFrequency = 5f;
 
-	private string mBellResourcePath;
-
 	private float mTimerSinceBeginSwing;
 
 	private bool mAgainstPlayer;
 
-	private int OwnerId
+	public Bell(GameObject bellRingerObject)
 	{
-		get
+		switch (Singleton<PlayModesManager>.instance.selectedMode)
 		{
-			return mAgainstPlayer ? 1 : 0;
-		}
-	}
-
-	public Bell(GameObject bellRingerTransform, GameObject bellLocationObject, int owner)
-	{
-		if (owner == 0)
-		{
-			mBellLevel = Singleton<Profile>.Instance.bellLevel;
-		}
-		else
-		{
-			mBellLevel = Singleton<Profile>.Instance.MultiplayerData.CurrentOpponent.loadout.bellLevel;
-		}
-		if (owner != 0)
-		{
+		case "classic":
+			mBellLevel = Singleton<Profile>.instance.bellLevel;
+			break;
+		case "zombies":
+			mBellLevel = WeakGlobalInstance<WaveManager>.instance.bellLevel;
 			mAgainstPlayer = true;
+			break;
 		}
-		if (bellRingerTransform == null)
+		mBellRinger = bellRingerObject;
+		if (mBellRinger == null)
 		{
+			Debug.Log("ERROR: missing Bell ringer reference.");
 			mBellLevel = 0;
 		}
 		if (mBellLevel == 0)
 		{
 			if (mBellRinger != null)
 			{
-				mBellRinger.SetActive(false);
+				mBellRinger.SetActiveRecursively(false);
 			}
 			return;
 		}
-		Transform transform = bellLocationObject.transform;
-		Vector3 position = transform.position;
-		GetBellStats(position);
-		SharedResourceLoader.SharedResource cachedResource = ResourceCache.GetCachedResource(mBellResourcePath, 1);
-		GameObject objPrefab = cachedResource.Resource as GameObject;
-		mBell = GameObjectPool.DefaultObjectPool.Acquire(objPrefab, position, transform.rotation);
-		mBell.transform.parent = transform;
-		mBell.transform.localPosition = Vector3.zero;
-		InitializeModel("Bellringer");
-		mBellRinger.transform.parent = bellRingerTransform.transform;
-		mBellRinger.transform.localPosition = Vector3.zero;
 		mBellRingerController = mBellRinger.GetComponent<CharacterModelController>();
 		if (mBellRingerController == null)
 		{
 			mBellRingerController = mBellRinger.AddComponent<CharacterModelController>();
 		}
-		mBellRingerController.Idle();
-	}
-
-	private void InitializeModel(string characterRecordName)
-	{
-		resourceHandle = new DataBundleRecordHandle<CharacterSchema>("Character", characterRecordName);
-		resourceHandle.Load(DataBundleResourceGroup.InGame, true, delegate(CharacterSchema schema)
-		{
-			schema.Initialize("Character");
-			mBellRinger = CharacterSchema.Deserialize(schema);
-		});
+		GetBellStats();
 	}
 
 	public void Update()
 	{
-		if (mBellRinger == null || mBellLevel == 0)
+		if (mBellLevel == 0)
 		{
 			return;
 		}
-		if (WeakGlobalMonoBehavior<InGameImpl>.Instance.gameOver)
+		if (WeakGlobalSceneBehavior<InGameImpl>.instance.playerWon && mBellRingerController.isEffectivelyIdle)
 		{
-			if (WeakGlobalMonoBehavior<InGameImpl>.Instance.playerWon != Singleton<PlayModesManager>.Instance.Attacking)
-			{
-				mBellRingerController.PlayVictoryAnim();
-				return;
-			}
-			if (Singleton<Profile>.Instance.inVSMultiplayerWave)
-			{
-				mBellRingerController.Die();
-				return;
-			}
+			mBellRingerController.PlayVictoryAnim();
+			return;
 		}
 		mTimerSinceBeginSwing += Time.deltaTime;
-		if (!(mTimerSinceBeginSwing < mAttackFrequency) && mBellRingerController.isEffectivelyIdle && WeakGlobalInstance<CharactersManager>.Instance.IsCharacterInRange(mRange, 1 - OwnerId, false, true, false, true, false))
+		if (!(mTimerSinceBeginSwing < mAttackFrequency) && mBellRingerController.isEffectivelyIdle && WeakGlobalInstance<CharactersManager>.instance.IsCharacterInRange(mRange, !mAgainstPlayer, false, true, false, true))
 		{
 			PlayRingerSwing();
 		}
 	}
 
-	public void UnloadData()
+	private void GetBellStats()
 	{
-		if (resourceHandle != null)
+		SDFTreeNode sDFTreeNode = SingletonMonoBehaviour<ResourcesManager>.instance.Open("Registry/Bell");
+		SDFTreeNode sDFTreeNode2 = sDFTreeNode.to(string.Format("{0:000}", mBellLevel));
+		if (sDFTreeNode2 == null)
 		{
-			resourceHandle.Unload();
+			Debug.Log("ERROR: Unable to find proper bell stats for level " + mBellLevel);
+			return;
 		}
-	}
-
-	private void GetBellStats(Vector3 bellLoc)
-	{
-		TextDBSchema[] data = DataBundleUtils.InitializeRecords<TextDBSchema>("Bell");
-		float @float = data.GetFloat(TextDBSchema.LevelKey("range", mBellLevel));
-		mDamage = data.GetFloat(TextDBSchema.LevelKey("damage", mBellLevel));
-		mAttackFrequency = data.GetFloat("attackFrequency");
-		float z = bellLoc.z;
-		mRange = new GameRange(z - @float, z + @float);
-		string key = TextDBSchema.LevelKey("Prefab", mBellLevel);
-		mBellResourcePath = data.GetString(key);
+		float num = float.Parse(sDFTreeNode2["radius"]);
+		mDamage = float.Parse(sDFTreeNode2["damage"]);
+		mAttackFrequency = float.Parse(sDFTreeNode["attackFrequency"]);
+		float z = mBellRinger.transform.position.z;
+		mRange = new GameRange(z - num, z + num);
 	}
 
 	private void PlayRingerSwing()
 	{
 		mBellRingerController.PerformSpecialAction("ring", OnBellDamage, mAttackFrequency);
-		mBell.GetComponent<Animation>().Play("ring");
 		mTimerSinceBeginSwing = 0f;
 	}
 
 	private void OnBellDamage()
 	{
-		List<Character> charactersInRange = WeakGlobalInstance<CharactersManager>.Instance.GetCharactersInRange(mRange, 1 - OwnerId);
+		List<Character> charactersInRange = WeakGlobalInstance<CharactersManager>.instance.GetCharactersInRange(mRange, !mAgainstPlayer);
 		foreach (Character item in charactersInRange)
 		{
-			item.controller.stunnedTimer = 2f;
-			item.RecievedAttack(EAttackType.Sonic, mDamage, WeakGlobalMonoBehavior<InGameImpl>.Instance.GetHero(OwnerId));
+			item.RecievedAttack(EAttackType.Sonic, mDamage);
 		}
 	}
 }

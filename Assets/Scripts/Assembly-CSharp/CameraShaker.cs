@@ -1,12 +1,14 @@
 using UnityEngine;
 
-public class CameraShaker : SingletonSpawningMonoBehaviour<CameraShaker>
+public class CameraShaker : MonoBehaviour
 {
 	private const float kCameraShakeReductionRate = 5f;
 
-	private const float kMinCameraShakeRolloff = 5f;
+	private const float kMinCameraShakeRolloff = 500f;
 
-	private const float kMaxCameraShakeRolloff = 10f;
+	private const float kMaxCameraShakeRolloff = 1000f;
+
+	private static CameraShaker mInstance;
 
 	private static float mLastValidDeltaTime;
 
@@ -22,13 +24,15 @@ public class CameraShaker : SingletonSpawningMonoBehaviour<CameraShaker>
 		{
 			return;
 		}
-		if (WeakGlobalMonoBehavior<InGameImpl>.Exists && (!SingletonSpawningMonoBehaviour<CameraShaker>.Exists || SingletonSpawningMonoBehaviour<CameraShaker>.Instance.mCameraTransform != WeakGlobalMonoBehavior<InGameImpl>.Instance.gameCamera.transform))
+		if (mInstance == null || mInstance.mCameraTransform != Camera.main.transform)
 		{
-			SingletonSpawningMonoBehaviour<CameraShaker>.Instance.mCameraTransform = WeakGlobalMonoBehavior<InGameImpl>.Instance.gameCamera.transform;
+			GameObject gameObject = new GameObject("CameraShaker");
+			mInstance = gameObject.AddComponent<CameraShaker>();
+			mInstance.mCameraTransform = Camera.main.transform;
 		}
-		if (!(SingletonSpawningMonoBehaviour<CameraShaker>.Instance.mIntensity > 0f) && !(SingletonSpawningMonoBehaviour<CameraShaker>.Instance.mCameraTransform == null))
+		if (!(mInstance.mIntensity > 0f))
 		{
-			SingletonSpawningMonoBehaviour<CameraShaker>.Instance.StartShake(shakeOrigin, shakeIntensity);
+			mInstance.StartShake(shakeOrigin, shakeIntensity);
 			if (mLastValidDeltaTime == 0f)
 			{
 				mLastValidDeltaTime = Time.maximumDeltaTime;
@@ -41,24 +45,24 @@ public class CameraShaker : SingletonSpawningMonoBehaviour<CameraShaker>
 		float z = shakeOrigin.z;
 		float z2 = mCameraTransform.position.z;
 		float num = Mathf.Abs(z - z2);
-		if (num <= 5f)
+		if (num <= 500f)
 		{
 			mIntensity = Mathf.Max(shakeIntensity, mIntensity);
 		}
-		else if (num < 10f)
+		else if (num < 1000f)
 		{
-			mIntensity = Mathf.Max(mIntensity, shakeIntensity * (10f - num) / 5f);
+			mIntensity = Mathf.Max(mIntensity, shakeIntensity * (1000f - num) / 500f);
 		}
 	}
 
 	private void LateUpdate()
 	{
-		if (mIntensity <= 0f || mCameraTransform == null)
+		if (mIntensity <= 0f)
 		{
 			return;
 		}
 		Vector3 eulerAngles = mCameraTransform.eulerAngles;
-		if (Mathf.Abs(eulerAngles.z) < 0.001f)
+		if (eulerAngles.z == 0f)
 		{
 			mFlipBit = !mFlipBit;
 			if (mFlipBit)
@@ -88,6 +92,8 @@ public class CameraShaker : SingletonSpawningMonoBehaviour<CameraShaker>
 		if (mIntensity <= 0f)
 		{
 			eulerAngles.z = 0f;
+			Object.Destroy(base.gameObject, 0.1f);
+			mInstance = null;
 		}
 		mCameraTransform.eulerAngles = eulerAngles;
 	}

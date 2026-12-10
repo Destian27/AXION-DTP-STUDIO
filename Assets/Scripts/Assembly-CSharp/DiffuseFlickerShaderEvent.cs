@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class DiffuseFlickerShaderEvent : ShaderEvent
@@ -20,8 +19,8 @@ public class DiffuseFlickerShaderEvent : ShaderEvent
 
 	private FadeInOutEvent mFadeEvent;
 
-	public DiffuseFlickerShaderEvent(GameObject obj, Color targetColor, float fadeInTime, float holdTime, float fadeOutTime, float effectDuration, List<GameObject> objToIgnore, Dictionary<int, Color> originalColors)
-		: base(obj, objToIgnore, originalColors)
+	public DiffuseFlickerShaderEvent(GameObject obj, Color targetColor, float fadeInTime, float holdTime, float fadeOutTime, float effectDuration)
+		: base(obj)
 	{
 		mTargetColor = targetColor;
 		mFadeEvent = new FadeInOutEvent(fadeInTime, holdTime, fadeOutTime);
@@ -30,7 +29,7 @@ public class DiffuseFlickerShaderEvent : ShaderEvent
 
 	public override void resetToBaseValues()
 	{
-		RevertAllMaterialsToColor(1f);
+		SetAllMaterialsToColor(Color.white);
 	}
 
 	public override void update()
@@ -47,6 +46,8 @@ public class DiffuseFlickerShaderEvent : ShaderEvent
 		{
 			mFadeEvent.Reset();
 		}
-		BlendAllMaterialsToColor(mTargetColor, mFadeEvent.interpolant);
+		Color currentObjectColor = GetCurrentObjectColor();
+		Color allMaterialsToColor = Color.Lerp(currentObjectColor, mTargetColor, mFadeEvent.interpolant);
+		SetAllMaterialsToColor(allMaterialsToColor);
 	}
 }

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.InteropServices;
+using UnityEngine;
 
 public static class FileManager
 {
@@ -18,6 +20,24 @@ public static class FileManager
 
 	static FileManager()
 	{
+		if (Application.platform == RuntimePlatform.IPhonePlayer)
+		{
+			string[] array = SystemInfo.operatingSystem.Substring(SystemInfo.operatingSystem.LastIndexOf(' ') + 1).Split('.');
+			int result = 4;
+			if (array != null && array.Length > 0)
+			{
+				int.TryParse(array[0], out result);
+			}
+			useNativeFileIO = result >= 5;
+			Debug.Log("iOS Version = " + result);
+		}
+		if (useNativeFileIO)
+		{
+			findFilePathInCloudActions = new Dictionary<string, FileData>();
+			saveFileActions = new Dictionary<string, FileData>();
+			loadFileActions = new Dictionary<string, FileData>();
+		}
+		CheckCloudStorageAvailability();
 	}
 
 	public static bool CheckCloudStorageAvailability()
@@ -33,6 +53,9 @@ public static class FileManager
 
 	public static string GetCloudContainerDirectoryPath(string containerID)
 	{
+		if (useNativeFileIO)
+		{
+		}
 		return null;
 	}
 
@@ -45,7 +68,7 @@ public static class FileManager
 	{
 		FileData fileData = new FileData(fileName, onComplete);
 		fileData.ContainerID = containerID;
-		if (onComplete != null)
+		if (!useNativeFileIO && onComplete != null)
 		{
 			onComplete(fileData);
 		}
@@ -58,6 +81,9 @@ public static class FileManager
 
 	public static string ConvertLocalPathToCloudPath(string localPath, string containerID)
 	{
+		if (useNativeFileIO)
+		{
+		}
 		return null;
 	}
 
@@ -70,6 +96,10 @@ public static class FileManager
 	{
 		FileData fileData = new FileData(path, onComplete);
 		fileData.Data = data;
+		if (useNativeFileIO)
+		{
+			return;
+		}
 		using (FileStream output = new FileStream(path, FileMode.Create, FileAccess.Write))
 		{
 			using (BinaryWriter binaryWriter = new BinaryWriter(output))
@@ -87,6 +117,10 @@ public static class FileManager
 	public static void LoadFile(string path, Action<FileData> onComplete)
 	{
 		FileData fileData = new FileData(path, onComplete);
+		if (useNativeFileIO)
+		{
+			return;
+		}
 		using (FileStream fileStream = new FileStream(path, FileMode.Open, FileAccess.Read))
 		{
 			using (BinaryReader binaryReader = new BinaryReader(fileStream))
@@ -123,5 +157,59 @@ public static class FileManager
 			actions.Remove(path);
 		}
 		return value;
+	}
+
+	private static void FindFilePathInCloudComplete(string fileName, string cloudPath)
+	{
+		Debug.Log(string.Format("FindFilePathInCloudComplete: {0} = {1}", fileName, cloudPath));
+		FileData fileData = RemoveAction(findFilePathInCloudActions, fileName);
+		if (fileData == null)
+		{
+			return;
+		}
+		if (!string.IsNullOrEmpty(cloudPath))
+		{
+			fileData.Path = cloudPath;
+			fileData.Exists = true;
+		}
+		foreach (Action<FileData> onCompleteAction in fileData.OnCompleteActions)
+		{
+			onCompleteAction(fileData);
+		}
+	}
+
+	private static void SaveFileComplete(string path, bool success)
+	{
+		Debug.Log(string.Format("SaveFileComplete: {0} exists = {1}", path, success.ToString()));
+		FileData fileData = RemoveAction(saveFileActions, path);
+		if (fileData == null)
+		{
+			return;
+		}
+		fileData.Exists = success;
+		foreach (Action<FileData> onCompleteAction in fileData.OnCompleteActions)
+		{
+			onCompleteAction(fileData);
+		}
+	}
+
+	private static void LoadFileComplete(string path, IntPtr data, uint length)
+	{
+		Debug.Log(string.Format("LoadFileComplete: {0} = {1} bytes", path, length));
+		FileData fileData = RemoveAction(loadFileActions, path);
+		if (fileData == null)
+		{
+			return;
+		}
+		if (length != 0 && data != IntPtr.Zero)
+		{
+			fileData.Data = new byte[length];
+			Marshal.Copy(data, fileData.Data, 0, (int)length);
+			fileData.Exists = true;
+		}
+		foreach (Action<FileData> onCompleteAction in fileData.OnCompleteActions)
+		{
+			onCompleteAction(fileData);
+		}
 	}
 }
