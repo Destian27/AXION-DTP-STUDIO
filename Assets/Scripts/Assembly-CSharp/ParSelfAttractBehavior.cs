@@ -16,14 +16,18 @@ public class ParSelfAttractBehavior : MonoBehaviour
 
 	private void Update()
 	{
-		Particle[] particles = base.GetComponent<ParticleEmitter>().particles;
+		if (base.GetComponent<LegacyParticleEmitter>() == null)
+		{
+			return;
+		}
+		LegacyParticle[] particles = base.GetComponent<LegacyParticleEmitter>().particles;
 		x = 0;
-		Particle[] array = particles;
+		LegacyParticle[] array = particles;
 		for (int i = 0; i < array.Length; i++)
 		{
-			Particle particle = array[i];
-			Particle[] array2 = particles;
-			foreach (Particle particle2 in array2)
+			LegacyParticle particle = array[i];
+			LegacyParticle[] array2 = particles;
+			foreach (LegacyParticle particle2 in array2)
 			{
 				gVector = particle.position - particle2.position;
 				if (gVector.sqrMagnitude > minExclusion * minExclusion)
@@ -34,6 +38,6 @@ public class ParSelfAttractBehavior : MonoBehaviour
 			}
 			x++;
 		}
-		base.GetComponent<ParticleEmitter>().particles = particles;
+		base.GetComponent<LegacyParticleEmitter>().particles = particles;
 	}
 }

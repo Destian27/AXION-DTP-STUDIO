@@ -25,7 +25,7 @@ public class CaptureBackground : MonoBehaviour
 
 	protected void Start()
 	{
-		if (!SystemInfo.supportsRenderTextures)
+		if (SystemInfo.supportedRenderTargetCount < 1)
 		{
 			base.enabled = false;
 			return;

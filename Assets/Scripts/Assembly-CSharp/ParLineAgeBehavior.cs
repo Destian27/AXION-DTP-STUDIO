@@ -11,14 +11,18 @@ public class ParLineAgeBehavior : MonoBehaviour
 
 	private void Update()
 	{
-		Particle[] particles = base.GetComponent<ParticleEmitter>().particles;
-		List<Particle> list = new List<Particle>();
+		if (base.GetComponent<LegacyParticleEmitter>() == null)
+		{
+			return;
+		}
+		LegacyParticle[] particles = base.GetComponent<LegacyParticleEmitter>().particles;
+		List<LegacyParticle> list = new List<LegacyParticle>();
 		list.AddRange(particles);
-		list.Sort((Particle thing1, Particle thing2) => thing1.energy.CompareTo(thing2.energy));
+		list.Sort((LegacyParticle thing1, LegacyParticle thing2) => thing1.energy.CompareTo(thing2.energy));
 		LineRenderer component = GetComponent<LineRenderer>();
-		component.SetVertexCount(particles.Length);
+		component.positionCount = particles.Length;
 		x = 0;
-		foreach (Particle item in list)
+		foreach (LegacyParticle item in list)
 		{
 			component.SetPosition(x, item.position);
 			x++;

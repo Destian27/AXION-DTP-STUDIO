@@ -1632,7 +1632,7 @@ public class Character : Weakable
 	{
 		if (rangedWeaponPrefab != null)
 		{
-			rangedWeaponPrefab.SetActiveRecursively(inRangeAttack);
+			ActiveUtil.SetRecursively(rangedWeaponPrefab, inRangeAttack);
 		}
 		if (ProjectileManager.ProjectileNeedsBothHands(bowProjectile))
 		{
@@ -1640,7 +1640,7 @@ public class Character : Weakable
 			{
 				if (item != null)
 				{
-					item.SetActiveRecursively(!inRangeAttack);
+					ActiveUtil.SetRecursively(item, !inRangeAttack);
 				}
 			}
 		}

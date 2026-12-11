@@ -23,22 +23,32 @@ public class ParSizeAnimBehavior : MonoBehaviour
 		{
 			sizeArray[x] = Random.Range(minSize, maxSize);
 		}
-		base.GetComponent<ParticleEmitter>().minSize = 0f;
-		base.GetComponent<ParticleEmitter>().maxSize = 0f;
+		if (base.GetComponent<LegacyParticleEmitter>() != null)
+		{
+			base.GetComponent<LegacyParticleEmitter>().minSize = 0f;
+		}
+		if (base.GetComponent<LegacyParticleEmitter>() != null)
+		{
+			base.GetComponent<LegacyParticleEmitter>().maxSize = 0f;
+		}
 	}
 
 	private void Update()
 	{
-		Particle[] particles = base.GetComponent<ParticleEmitter>().particles;
+		if (base.GetComponent<LegacyParticleEmitter>() == null)
+		{
+			return;
+		}
+		LegacyParticle[] particles = base.GetComponent<LegacyParticleEmitter>().particles;
 		x = 0;
-		Particle[] array = particles;
+		LegacyParticle[] array = particles;
 		for (int i = 0; i < array.Length; i++)
 		{
-			Particle particle = array[i];
+			LegacyParticle particle = array[i];
 			lifePerc = 1f - particle.energy / particle.startEnergy;
 			particles[x].size = sizeArray[x] * SizeCurve.Evaluate(lifePerc);
 			x++;
 		}
-		base.GetComponent<ParticleEmitter>().particles = particles;
+		base.GetComponent<LegacyParticleEmitter>().particles = particles;
 	}
 }

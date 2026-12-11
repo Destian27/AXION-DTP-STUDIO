@@ -34,8 +34,10 @@ public class MultiLanguages : MonoBehaviour
 	{
 	}
 
-	[DllImport("__Internal")]
-	private static extern string _GetCurrentLanguageID();
+	private static string _GetCurrentLanguageID()
+	{
+		return default(string);
+	}
 
 	public static ESystemLanguage GetCurrentLanguageToEnum()
 	{

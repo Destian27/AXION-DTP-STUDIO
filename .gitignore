@@ -79,3 +79,7 @@ crashlytics-build.properties
 [Bb]uilds/
 UserSettings/
 *.apk
+
+# Folder ini bagian dari game (berisi MainMenuAd_01.png). Tanpa baris ini, pola [Tt]emp/ di atas
+# membuatnya tidak ikut ter-commit ke repo.
+!/Assets/Resources/sprites/temp/

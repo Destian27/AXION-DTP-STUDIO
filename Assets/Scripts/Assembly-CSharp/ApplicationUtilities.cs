@@ -291,8 +291,8 @@ public class ApplicationUtilities : MonoBehaviour
 		mIsInitialized = true;
 		if (Debug.isDebugBuild)
 		{
-			string text = SystemInfo.processorType + ", " + SystemInfo.processorCount + ", " + SystemInfo.systemMemorySize + ", " + SystemInfo.graphicsMemorySize + ", " + SystemInfo.graphicsDeviceName + ", " + SystemInfo.graphicsDeviceVendor + ", " + SystemInfo.graphicsDeviceID + ", " + SystemInfo.graphicsDeviceVendorID + ", " + SystemInfo.graphicsDeviceVersion + ", " + SystemInfo.graphicsShaderLevel + ", " + SystemInfo.graphicsPixelFillrate + ", " + SystemInfo.deviceName + ", " + SystemInfo.deviceModel;
-			Debug.Log(string.Concat("SystemInfo: ", text, "\nDefault Quality Level: ", QualitySettings.currentLevel, "\nShader.globalMaximumLOD: ", Shader.globalMaximumLOD, "\nQualitySettings.antiAliasing: ", QualitySettings.antiAliasing));
+			string text = SystemInfo.processorType + ", " + SystemInfo.processorCount + ", " + SystemInfo.systemMemorySize + ", " + SystemInfo.graphicsMemorySize + ", " + SystemInfo.graphicsDeviceName + ", " + SystemInfo.graphicsDeviceVendor + ", " + SystemInfo.graphicsDeviceID + ", " + SystemInfo.graphicsDeviceVendorID + ", " + SystemInfo.graphicsDeviceVersion + ", " + SystemInfo.graphicsShaderLevel + ", " + (-1) + ", " + SystemInfo.deviceName + ", " + SystemInfo.deviceModel;
+			Debug.Log(string.Concat("SystemInfo: ", text, "\nDefault Quality Level: ", QualitySettings.GetQualityLevel(), "\nShader.globalMaximumLOD: ", Shader.globalMaximumLOD, "\nQualitySettings.antiAliasing: ", QualitySettings.antiAliasing));
 			if (IsBuildType("amazon"))
 			{
 				Debug.Log("AMAZON build");

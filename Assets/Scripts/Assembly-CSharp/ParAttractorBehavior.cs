@@ -22,7 +22,11 @@ public class ParAttractorBehavior : MonoBehaviour
 
 	private void Update()
 	{
-		Particle[] particles = base.GetComponent<ParticleEmitter>().particles;
+		if (base.GetComponent<LegacyParticleEmitter>() == null)
+		{
+			return;
+		}
+		LegacyParticle[] particles = base.GetComponent<LegacyParticleEmitter>().particles;
 		if (UseWorldSpace)
 		{
 			pVector = AttractorLoc;
@@ -32,8 +36,8 @@ public class ParAttractorBehavior : MonoBehaviour
 			pVector = base.transform.position - AttractorLoc;
 		}
 		x = 0;
-		Particle[] array = particles;
-		foreach (Particle particle in array)
+		LegacyParticle[] array = particles;
+		foreach (LegacyParticle particle in array)
 		{
 			gVector = particle.position - pVector;
 			if (gVector.sqrMagnitude > minExclusion * minExclusion)
@@ -43,6 +47,6 @@ public class ParAttractorBehavior : MonoBehaviour
 			}
 			x++;
 		}
-		base.GetComponent<ParticleEmitter>().particles = particles;
+		base.GetComponent<LegacyParticleEmitter>().particles = particles;
 	}
 }

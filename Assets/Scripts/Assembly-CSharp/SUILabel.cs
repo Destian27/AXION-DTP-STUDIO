@@ -5,7 +5,7 @@ public class SUILabel : SUIWidget
 {
 	private const float kShadowPriorityOffset = -0.001f;
 
-	private GUIText mTextSprite;
+	private LegacyGUIText mTextSprite;
 
 	private string mFontFile;
 
@@ -328,14 +328,20 @@ public class SUILabel : SUIWidget
 		string prefab = Singleton<FontSetFinder>.instance.GetPrefab(fontFile);
 		if (prefab == string.Empty)
 		{
-			mTextSprite = (GUIText)mGameObject.AddComponent<GUIText>();
+			mTextSprite = (LegacyGUIText)mGameObject.AddComponent<LegacyGUIText>();
 		}
 		else
 		{
 			Object.Destroy(mGameObject);
 			mGameObject = Object.Instantiate(Resources.Load(prefab)) as GameObject;
 			mGOTransformRef = mGameObject.transform;
-			mTextSprite = mGameObject.GetComponent<GUIText>();
+			mTextSprite = mGameObject.GetComponent<LegacyGUIText>();
+			if (mTextSprite == null)
+			{
+				mTextSprite = mGameObject.AddComponent<LegacyGUIText>();
+				mTextSprite.anchor = TextAnchor.UpperCenter;
+				mTextSprite.alignment = TextAlignment.Center;
+			}
 		}
 		string path = Singleton<FontSetFinder>.instance.basePath + fontFile;
 		Font font = null;
@@ -438,9 +444,9 @@ public class SUILabel : SUIWidget
 
 	private void updateScale()
 	{
-		if (mFontScale != 1f)
+		if (mTextSprite != null)
 		{
-			mGameObject.transform.localScale = new Vector3(mFontScale * ((float)Screen.height / (float)Screen.width), mFontScale, 0f);
+			mTextSprite.fontScale = mFontScale;
 		}
 	}
 }

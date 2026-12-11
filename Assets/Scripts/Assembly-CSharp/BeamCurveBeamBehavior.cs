@@ -35,7 +35,7 @@ public class BeamCurveBeamBehavior : MonoBehaviour
 		segcF = segmentCount;
 		segmentSpace = beamLength / segcF;
 		LineRenderer component = GetComponent<LineRenderer>();
-		component.SetVertexCount(segmentCount);
+		component.positionCount = segmentCount;
 		for (x = 0; x < segmentCount; x++)
 		{
 			xF = x;

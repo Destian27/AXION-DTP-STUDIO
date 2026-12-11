@@ -38,7 +38,7 @@ public class PachinkoMachineImpl : WeakGlobalSceneBehavior<PachinkoMachineImpl>
 
 	public int MaxMultiplier = 5;
 
-	public ParticleEmitter multiplierMaxedEffect;
+	public LegacyParticleEmitter multiplierMaxedEffect;
 
 	public float BoardLightsChangeSpeed = 1f;
 
@@ -268,11 +268,17 @@ public class PachinkoMachineImpl : WeakGlobalSceneBehavior<PachinkoMachineImpl>
 			mMultiplierValue = num;
 			if (mMultiplierValue == MaxMultiplier)
 			{
-				multiplierMaxedEffect.emit = true;
+				if (multiplierMaxedEffect != null)
+				{
+					multiplierMaxedEffect.emit = true;
+				}
 			}
 			else
 			{
-				multiplierMaxedEffect.emit = false;
+				if (multiplierMaxedEffect != null)
+				{
+					multiplierMaxedEffect.emit = false;
+				}
 			}
 			MultiplierMaterial.SetTexture("_MainTex", mMultiplierTextures[mMultiplierValue]);
 		}

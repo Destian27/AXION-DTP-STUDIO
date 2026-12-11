@@ -5,26 +5,37 @@ public class NUF
 {
 	public delegate void OnNeverShowAlertAgainDelegate();
 
-	[DllImport("__Internal")]
-	private static extern int _ScheduleNotification(int tD, string mB, string bT, string cSF);
+	private static int _ScheduleNotification(int tD, string mB, string bT, string cSF)
+	{
+		return default(int);
+	}
 
-	[DllImport("__Internal")]
-	private static extern int _CancelAllLocalNotification();
+	private static int _CancelAllLocalNotification()
+	{
+		return default(int);
+	}
 
-	[DllImport("__Internal")]
-	private static extern int _PresentLocalNotificationNow(string mB, string bT, string cSF);
+	private static int _PresentLocalNotificationNow(string mB, string bT, string cSF)
+	{
+		return default(int);
+	}
 
-	[DllImport("__Internal")]
-	private static extern bool _IsAppStorePaymentsAllowed();
+	private static bool _IsAppStorePaymentsAllowed()
+	{
+		return default(bool);
+	}
 
-	[DllImport("__Internal")]
-	private static extern void _PresentRateMeAlert(string title, string messageBody, string cancelButton, string acceptButton, string url, string neverButton, OnNeverShowAlertAgainDelegate neverShowAgainCallback);
+	private static void _PresentRateMeAlert(string title, string messageBody, string cancelButton, string acceptButton, string url, string neverButton, OnNeverShowAlertAgainDelegate neverShowAgainCallback)
+	{
+	}
 
-	[DllImport("__Internal")]
-	private static extern void _GotoURL(string url);
+	private static void _GotoURL(string url)
+	{
+	}
 
-	[DllImport("__Internal")]
-	private static extern void _allowPortrait(bool allow);
+	private static void _allowPortrait(bool allow)
+	{
+	}
 
 	public static int ScheduleNotification(int timeDelay, string messageBody, string buttonText, string customSoundFilename)
 	{

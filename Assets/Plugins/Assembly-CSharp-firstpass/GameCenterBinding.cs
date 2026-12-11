@@ -3,8 +3,10 @@ using UnityEngine;
 
 public class GameCenterBinding
 {
-	[DllImport("__Internal")]
-	private static extern bool _gameCenterIsGameCenterAvailable();
+	private static bool _gameCenterIsGameCenterAvailable()
+	{
+		return default(bool);
+	}
 
 	public static bool isGameCenterAvailable()
 	{
@@ -15,8 +17,9 @@ public class GameCenterBinding
 		return false;
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterAuthenticateLocalPlayer();
+	private static void _gameCenterAuthenticateLocalPlayer()
+	{
+	}
 
 	public static void authenticateLocalPlayer()
 	{
@@ -26,8 +29,10 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern bool _gameCenterIsPlayerAuthenticated();
+	private static bool _gameCenterIsPlayerAuthenticated()
+	{
+		return default(bool);
+	}
 
 	public static bool isPlayerAuthenticated()
 	{
@@ -38,8 +43,10 @@ public class GameCenterBinding
 		return false;
 	}
 
-	[DllImport("__Internal")]
-	private static extern string _gameCenterPlayerAlias();
+	private static string _gameCenterPlayerAlias()
+	{
+		return default(string);
+	}
 
 	public static string playerAlias()
 	{
@@ -50,8 +57,10 @@ public class GameCenterBinding
 		return string.Empty;
 	}
 
-	[DllImport("__Internal")]
-	private static extern string _gameCenterPlayerIdentifier();
+	private static string _gameCenterPlayerIdentifier()
+	{
+		return default(string);
+	}
 
 	public static string playerIdentifier()
 	{
@@ -62,8 +71,10 @@ public class GameCenterBinding
 		return string.Empty;
 	}
 
-	[DllImport("__Internal")]
-	private static extern bool _gameCenterIsUnderage();
+	private static bool _gameCenterIsUnderage()
+	{
+		return default(bool);
+	}
 
 	public static bool isUnderage()
 	{
@@ -74,8 +85,9 @@ public class GameCenterBinding
 		return false;
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterRetrieveFriends();
+	private static void _gameCenterRetrieveFriends()
+	{
+	}
 
 	public static void retrieveFriends()
 	{
@@ -85,8 +97,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterLoadPlayerData(string playerIds);
+	private static void _gameCenterLoadPlayerData(string playerIds)
+	{
+	}
 
 	public static void loadPlayerData(string[] playerIdArray)
 	{
@@ -96,8 +109,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterLoadLeaderboardLeaderboardTitles();
+	private static void _gameCenterLoadLeaderboardLeaderboardTitles()
+	{
+	}
 
 	public static void loadLeaderboardTitles()
 	{
@@ -107,8 +121,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterReportScore(long score, string leaderboardId);
+	private static void _gameCenterReportScore(long score, string leaderboardId)
+	{
+	}
 
 	public static void reportScore(long score, string leaderboardId)
 	{
@@ -118,8 +133,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterShowLeaderboardWithTimeScope(int timeScope);
+	private static void _gameCenterShowLeaderboardWithTimeScope(int timeScope)
+	{
+	}
 
 	public static void showLeaderboardWithTimeScope(GameCenterLeaderboardTimeScope timeScope)
 	{
@@ -129,8 +145,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterShowLeaderboardWithTimeScopeAndLeaderboardId(int timeScope, string leaderboardId);
+	private static void _gameCenterShowLeaderboardWithTimeScopeAndLeaderboardId(int timeScope, string leaderboardId)
+	{
+	}
 
 	public static void showLeaderboardWithTimeScopeAndLeaderboard(GameCenterLeaderboardTimeScope timeScope, string leaderboardId)
 	{
@@ -140,8 +157,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterRetrieveScores(bool friendsOnly, int timeScope, int start, int end);
+	private static void _gameCenterRetrieveScores(bool friendsOnly, int timeScope, int start, int end)
+	{
+	}
 
 	public static void retrieveScores(bool friendsOnly, GameCenterLeaderboardTimeScope timeScope, int start, int end)
 	{
@@ -151,8 +169,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterRetrieveScoresForLeaderboard(bool friendsOnly, int timeScope, int start, int end, string leaderboardId);
+	private static void _gameCenterRetrieveScoresForLeaderboard(bool friendsOnly, int timeScope, int start, int end, string leaderboardId)
+	{
+	}
 
 	public static void retrieveScores(bool friendsOnly, GameCenterLeaderboardTimeScope timeScope, int start, int end, string leaderboardId)
 	{
@@ -162,8 +181,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterRetrieveScoresForPlayerId(string playerId);
+	private static void _gameCenterRetrieveScoresForPlayerId(string playerId)
+	{
+	}
 
 	public static void retrieveScoresForPlayerId(string playerId)
 	{
@@ -173,8 +193,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterRetrieveScoresForPlayerIdAndLeaderboard(string playerId, string leaderboardId);
+	private static void _gameCenterRetrieveScoresForPlayerIdAndLeaderboard(string playerId, string leaderboardId)
+	{
+	}
 
 	public static void retrieveScoresForPlayerId(string playerId, string leaderboardId)
 	{
@@ -184,8 +205,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterReportAchievement(string identifier, float percent);
+	private static void _gameCenterReportAchievement(string identifier, float percent)
+	{
+	}
 
 	public static void reportAchievement(string identifier, float percent)
 	{
@@ -195,8 +217,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterGetAchievements();
+	private static void _gameCenterGetAchievements()
+	{
+	}
 
 	public static void getAchievements()
 	{
@@ -206,8 +229,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterResetAchievements();
+	private static void _gameCenterResetAchievements()
+	{
+	}
 
 	public static void resetAchievements()
 	{
@@ -217,8 +241,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterShowAchievements();
+	private static void _gameCenterShowAchievements()
+	{
+	}
 
 	public static void showAchievements()
 	{
@@ -228,8 +253,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterRetrieveAchievementMetadata();
+	private static void _gameCenterRetrieveAchievementMetadata()
+	{
+	}
 
 	public static void retrieveAchievementMetadata()
 	{
@@ -239,8 +265,9 @@ public class GameCenterBinding
 		}
 	}
 
-	[DllImport("__Internal")]
-	private static extern void _gameCenterShowCompletionBannerForAchievements();
+	private static void _gameCenterShowCompletionBannerForAchievements()
+	{
+	}
 
 	public static void showCompletionBannerForAchievements()
 	{

@@ -67,10 +67,10 @@ public class PCInput : MonoBehaviour
 
 		if (Input.GetKeyDown(KeyCode.F1))
 		{
-			Screen.lockCursor = !Screen.lockCursor;
+			Cursor.lockState = (Cursor.lockState == CursorLockMode.Locked) ? CursorLockMode.None : CursorLockMode.Locked;
 		}
 
-		if (!Screen.lockCursor)
+		if (!(Cursor.lockState == CursorLockMode.Locked))
 		{
 			if (Input.GetMouseButtonDown(0))
 			{
