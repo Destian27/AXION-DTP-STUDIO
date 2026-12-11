@@ -41,4 +41,7 @@ public class LegacyParticleEmitter : MonoBehaviour
 public class LegacyParticleRenderer : MonoBehaviour
 {
 	public bool visible = true;
+
+	// ParticleRenderer lama turunan Renderer sehingga punya `material`; ChangeMaterial.cs masih memakainya.
+	public Material material;
 }
