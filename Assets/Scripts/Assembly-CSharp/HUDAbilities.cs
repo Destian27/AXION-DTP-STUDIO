@@ -127,7 +127,7 @@ public class HUDAbilities
 				mCooldown.Add(new CoolDownData());
 				continue;
 			}
-			float m = float.Parse(sDFTreeNode["coolDown"]);
+			float m = float.Parse(sDFTreeNode["coolDown"], System.Globalization.CultureInfo.InvariantCulture);
 			mCooldown.Add(new CoolDownData(0f, m));
 			HUDIconButton hUDIconButton = new HUDIconButton(mLayoutRef, GetIconPosition(i), sDFTreeNode["icon"], "Ability", i, isAvailCallback, getCoolDownCallback);
 			hUDIconButton.tag = text;

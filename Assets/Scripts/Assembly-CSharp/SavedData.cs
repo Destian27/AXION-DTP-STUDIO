@@ -83,12 +83,12 @@ public class SavedData
 
 	public void SetValueFloat(string attrib, float val)
 	{
-		SetValue(attrib, val.ToString());
+		SetValue(attrib, val.ToString(System.Globalization.CultureInfo.InvariantCulture));
 	}
 
 	public void SetValueFloat(string attrib, float val, string subSection)
 	{
-		SetValue(attrib, val.ToString(), subSection);
+		SetValue(attrib, val.ToString(System.Globalization.CultureInfo.InvariantCulture), subSection);
 	}
 
 	public void SetValueBool(string attrib, bool val)
@@ -142,7 +142,22 @@ public class SavedData
 		{
 			return 0f;
 		}
-		return float.Parse(value);
+		return ParseSavedFloat(value);
+	}
+
+	private static float ParseSavedFloat(string value)
+	{
+		string text = value.Trim();
+		if (text.IndexOf(',') >= 0 && text.IndexOf('.') < 0)
+		{
+			text = text.Replace(',', '.');
+		}
+		float result;
+		if (float.TryParse(text, System.Globalization.NumberStyles.Float | System.Globalization.NumberStyles.AllowThousands, System.Globalization.CultureInfo.InvariantCulture, out result))
+		{
+			return result;
+		}
+		return 0f;
 	}
 
 	public bool GetValueBool(string attrib)

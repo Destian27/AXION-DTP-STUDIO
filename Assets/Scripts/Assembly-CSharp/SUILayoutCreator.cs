@@ -56,11 +56,11 @@ public class SUILayoutCreator
 		}
 		if (data["priority"] != string.Empty)
 		{
-			sUISprite.priority = float.Parse(data["priority"]);
+			sUISprite.priority = float.Parse(data["priority"], System.Globalization.CultureInfo.InvariantCulture);
 		}
 		if (data["alpha"] != string.Empty)
 		{
-			sUISprite.alpha = float.Parse(data["alpha"]);
+			sUISprite.alpha = float.Parse(data["alpha"], System.Globalization.CultureInfo.InvariantCulture);
 		}
 		if (data["scale"] != string.Empty)
 		{
@@ -86,11 +86,11 @@ public class SUILayoutCreator
 		}
 		if (data["priority"] != string.Empty)
 		{
-			sUIButton.priority = float.Parse(data["priority"]);
+			sUIButton.priority = float.Parse(data["priority"], System.Globalization.CultureInfo.InvariantCulture);
 		}
 		if (data["alpha"] != string.Empty)
 		{
-			sUIButton.alpha = float.Parse(data["alpha"]);
+			sUIButton.alpha = float.Parse(data["alpha"], System.Globalization.CultureInfo.InvariantCulture);
 		}
 		if (data["text"] != string.Empty)
 		{
@@ -106,7 +106,7 @@ public class SUILayoutCreator
 		}
 		if (data["alphaWhenDisabled"] != string.Empty)
 		{
-			sUIButton.alphaWhenDisabled = float.Parse(data["alphaWhenDisabled"]);
+			sUIButton.alphaWhenDisabled = float.Parse(data["alphaWhenDisabled"], System.Globalization.CultureInfo.InvariantCulture);
 		}
 		if (data["normalFrame"] != string.Empty)
 		{
@@ -160,11 +160,11 @@ public class SUILayoutCreator
 		}
 		if (data["priority"] != string.Empty)
 		{
-			sUILabel.priority = float.Parse(data["priority"]);
+			sUILabel.priority = float.Parse(data["priority"], System.Globalization.CultureInfo.InvariantCulture);
 		}
 		if (data["alpha"] != string.Empty)
 		{
-			sUILabel.alpha = float.Parse(data["alpha"]);
+			sUILabel.alpha = float.Parse(data["alpha"], System.Globalization.CultureInfo.InvariantCulture);
 		}
 		if (data["maxWidth"] != string.Empty)
 		{

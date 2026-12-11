@@ -48,7 +48,7 @@ internal class FontSetFinder : Singleton<FontSetFinder>
 		SDFTreeNode sDFTreeNode = mConfig.to(fontName);
 		if (sDFTreeNode.hasAttribute("scale"))
 		{
-			return float.Parse(sDFTreeNode["scale"]);
+			return float.Parse(sDFTreeNode["scale"], System.Globalization.CultureInfo.InvariantCulture);
 		}
 		return 1f;
 	}

@@ -109,14 +109,14 @@ public class SUILayoutEffect
 				Debug.Log("ERROR: Missing effect attributes (min, max or speed)");
 				return null;
 			}
-			return new AlphaPingPong(_target, float.Parse(data["min"]), float.Parse(data["max"]), float.Parse(data["speed"]));
+			return new AlphaPingPong(_target, float.Parse(data["min"], System.Globalization.CultureInfo.InvariantCulture), float.Parse(data["max"], System.Globalization.CultureInfo.InvariantCulture), float.Parse(data["speed"], System.Globalization.CultureInfo.InvariantCulture));
 		case "scalepingpong":
 			if (data["min"] == string.Empty || data["max"] == string.Empty || data["speed"] == string.Empty)
 			{
 				Debug.Log("ERROR: Missing effect attributes (min, max or speed)");
 				return null;
 			}
-			return new ScalePingPong(_target, float.Parse(data["min"]), float.Parse(data["max"]), float.Parse(data["speed"]));
+			return new ScalePingPong(_target, float.Parse(data["min"], System.Globalization.CultureInfo.InvariantCulture), float.Parse(data["max"], System.Globalization.CultureInfo.InvariantCulture), float.Parse(data["speed"], System.Globalization.CultureInfo.InvariantCulture));
 		default:
 			Debug.Log("ERROR: Unknown Layout effect: " + effectID);
 			return null;

@@ -228,7 +228,7 @@ public class SUILayout : SUIProcess
 			return null;
 		}
 		TransitionSoundTrigger transitionSoundTrigger = new TransitionSoundTrigger();
-		transitionSoundTrigger.frameVal = float.Parse(array[0].Trim());
+		transitionSoundTrigger.frameVal = float.Parse(array[0].Trim(), System.Globalization.CultureInfo.InvariantCulture);
 		transitionSoundTrigger.soundID = array[1].Trim();
 		transitionSoundTrigger.objectToPlayFrom = new TypedWeakReference<GameObject>(toPlayFrom);
 		return transitionSoundTrigger;
@@ -274,7 +274,7 @@ public class SUILayout : SUIProcess
 		}
 		if (sDFTreeNode.hasAttribute("transitionSpeed"))
 		{
-			mDefaultAnimSpeed = float.Parse(sDFTreeNode["transitionSpeed"]);
+			mDefaultAnimSpeed = float.Parse(sDFTreeNode["transitionSpeed"], System.Globalization.CultureInfo.InvariantCulture);
 		}
 		if (sDFTreeNode.hasAttribute("onTransitionInPlaySound"))
 		{
@@ -433,7 +433,7 @@ public class SUILayout : SUIProcess
 		SDFTreeNode sDFTreeNode2 = outData.to("alpha");
 		if (sDFTreeNode2 != null)
 		{
-			float out2 = float.Parse(sDFTreeNode2["alpha"]);
+			float out2 = float.Parse(sDFTreeNode2["alpha"], System.Globalization.CultureInfo.InvariantCulture);
 			IHasVisualAttributes hasVisualAttributes2 = (IHasVisualAttributes)targetObj.obj;
 			targetObj.animAlpha = new SUILayoutAnim.AnimFloat(hasVisualAttributes2.alpha, out2, StringToNormalRangeOptional(sDFTreeNode2["animRange"]), SUILayoutConv.GetEaseFunc(sDFTreeNode2["anim"]));
 		}

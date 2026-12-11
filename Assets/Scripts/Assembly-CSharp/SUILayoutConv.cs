@@ -230,7 +230,7 @@ public class SUILayoutConv
 		float[] array2 = new float[array.Length];
 		for (int i = 0; i < array.Length; i++)
 		{
-			array2[i] = float.Parse(array[i]);
+			array2[i] = float.Parse(array[i], System.Globalization.CultureInfo.InvariantCulture);
 		}
 		return array2;
 	}
@@ -277,7 +277,7 @@ public class SUILayoutConv
 			}
 			else if (str[0] == '-' || str[0] == '.' || (str[0] >= '0' && str[0] <= '9'))
 			{
-				float num2 = float.Parse(str);
+				float num2 = float.Parse(str, System.Globalization.CultureInfo.InvariantCulture);
 				num = ((!flag) ? (num + num2) : (num * num2));
 				str = string.Empty;
 			}

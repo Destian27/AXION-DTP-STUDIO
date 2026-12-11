@@ -194,7 +194,7 @@ public class TutorialManager : IDialog
 		string text = data["condition"];
 		try
 		{
-			float num = float.Parse(text);
+			float num = float.Parse(text, System.Globalization.CultureInfo.InvariantCulture);
 			return mTimerSinceLastPopup >= num;
 		}
 		catch
@@ -261,7 +261,7 @@ public class TutorialManager : IDialog
 	{
 		try
 		{
-			mPopupTimer = float.Parse(conditionalID);
+			mPopupTimer = float.Parse(conditionalID, System.Globalization.CultureInfo.InvariantCulture);
 			return () => mPopupTimer <= 0f;
 		}
 		catch
