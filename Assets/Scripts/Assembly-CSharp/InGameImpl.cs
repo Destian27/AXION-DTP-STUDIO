@@ -114,7 +114,16 @@ public class InGameImpl : WeakGlobalSceneBehavior<InGameImpl>
 
 	private bool mStartedSlowMoFinisher;
 
-	private PlayModesManager.GameDirection mGameDirection = Singleton<PlayModesManager>.instance.gameDirection;
+	// FIX: antes `= Singleton<PlayModesManager>.instance.gameDirection;` (inisialisasi field, dijalankan di constructor MonoBehaviour).
+	// Singleton<PlayModesManager> membuat GameObject di dalamnya => UnityException "Internal_CreateGameObject is not allowed to be
+	// called from a MonoBehaviour constructor" dan inisialisasi field sesudahnya ikut terlewat. Sekarang dibaca saat dipakai.
+	private PlayModesManager.GameDirection mGameDirection
+	{
+		get
+		{
+			return Singleton<PlayModesManager>.instance.gameDirection;
+		}
+	}
 
 	public Transform heroSpawnPoint
 	{

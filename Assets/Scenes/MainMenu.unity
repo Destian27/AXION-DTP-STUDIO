@@ -56,13 +56,6 @@ FlareLayer:
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 7}
   m_Enabled: 1
---- !u!92 &14
-GUILayer:
-  m_ObjectHideFlags: 0
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 7}
-  m_Enabled: 1
 --- !u!82 &13
 AudioSource:
   serializedVersion: 3
@@ -186,7 +179,6 @@ GameObject:
   m_Component:
   - 4: {fileID: 10}
   - 20: {fileID: 11}
-  - 92: {fileID: 14}
   - 124: {fileID: 15}
   - 81: {fileID: 12}
   m_Layer: 0

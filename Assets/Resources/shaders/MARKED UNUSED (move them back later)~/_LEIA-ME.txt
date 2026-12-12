@@ -1,0 +1,5 @@
+Folder ini berakhiran "~" sehingga DIABAIKAN Unity (tidak diimpor dan tidak ikut build).
+Isinya shader lama yang tidak dipakai material/scene/prefab/skrip mana pun dan tidak bisa dikompilasi di Unity 6
+(berisi dump "Program vp / SubProgram gles" lama, 3 byte biner di awal file, dan kode GLES hasil dekompilasi).
+Di build Unity Cloud, shader-shader ini menimbulkan 12 eror "Shader error in ''" / "invalid subscript 'unknownCOLOR'".
+Kalau suatu hari perlu: hapus tanda "~" dari nama folder, buang 3 byte pertama tiap file .shader, dan tulis ulang shader-nya.

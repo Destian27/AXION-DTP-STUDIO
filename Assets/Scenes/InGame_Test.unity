@@ -1676,13 +1676,6 @@ AudioListener:
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 82}
   m_Enabled: 1
---- !u!92 &186
-GUILayer:
-  m_ObjectHideFlags: 0
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 82}
-  m_Enabled: 1
 --- !u!108 &187
 Light:
   serializedVersion: 3
@@ -3342,7 +3335,6 @@ GameObject:
   m_Component:
   - 4: {fileID: 160}
   - 20: {fileID: 161}
-  - 92: {fileID: 186}
   - 124: {fileID: 194}
   - 81: {fileID: 185}
   m_Layer: 0

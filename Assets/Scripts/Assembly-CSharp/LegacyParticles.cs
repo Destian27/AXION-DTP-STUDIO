@@ -1,5 +1,8 @@
 using UnityEngine;
 
+// Struktur partikel lama (ParticleEmitter.particles). Dipertahankan supaya skrip lama (Par*Behavior) tetap bisa dikompilasi.
+// Komponen pengganti emitter dan renderer ada di LegacyParticleEmitter.cs dan LegacyParticleRenderer.cs
+// (Unity hanya bisa memasang MonoBehaviour dari file yang namanya sama dengan nama kelas).
 public struct LegacyParticle
 {
 	public Vector3 position;
@@ -13,35 +16,4 @@ public struct LegacyParticle
 	public float energy;
 
 	public float startEnergy;
-}
-
-public class LegacyParticleEmitter : MonoBehaviour
-{
-	public bool emit;
-
-	public float minSize;
-
-	public float maxSize;
-
-	public LegacyParticle[] particles = new LegacyParticle[0];
-
-	public int particleCount
-	{
-		get
-		{
-			return particles.Length;
-		}
-	}
-
-	public void Simulate(float deltaTime)
-	{
-	}
-}
-
-public class LegacyParticleRenderer : MonoBehaviour
-{
-	public bool visible = true;
-
-	// ParticleRenderer lama turunan Renderer sehingga punya `material`; ChangeMaterial.cs masih memakainya.
-	public Material material;
 }

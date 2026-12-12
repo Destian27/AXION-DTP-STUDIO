@@ -262,9 +262,8 @@ GameObject:
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
   - 4: {fileID: 4114401155447788}
-  - 15: {fileID: 15206266960289110}
-  - 12: {fileID: 12251313598965024}
-  - 26: {fileID: 26006394129431364}
+  - 114: {fileID: 15206266960289110}
+  - 114: {fileID: 26006394129431364}
   m_Layer: 0
   m_Name: Whirlwind
   m_TagString: Untagged
@@ -284,14 +283,17 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_Children: []
   m_Father: {fileID: 4426616064482115}
---- !u!15 &15206266960289110
-EllipsoidParticleEmitter:
-  serializedVersion: 2
+--- !u!114 &15206266960289110
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1578674370196351}
   m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c3b975405704704acce18127ba4bbdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_Emit: 1
   minSize: 20
   maxSize: 80
@@ -307,66 +309,45 @@ EllipsoidParticleEmitter:
   angularVelocity: 1000
   rndAngularVelocity: 200
   rndRotation: 1
-  Simulate in Worldspace?: 1
-  m_OneShot: 0
-  m_Ellipsoid: {x: 12, y: 12, z: 12}
-  m_MinEmitterRange: 0
---- !u!12 &12251313598965024
-ParticleAnimator:
-  m_ObjectHideFlags: 0
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1578674370196351}
-  Does Animate Color?: 1
-  colorAnimation[0]:
-    serializedVersion: 2
-    rgba: 4288968479
-  colorAnimation[1]:
-    serializedVersion: 2
-    rgba: 4289177429
-  colorAnimation[2]:
-    serializedVersion: 2
-    rgba: 4288389167
-  colorAnimation[3]:
-    serializedVersion: 2
-    rgba: 584044387
-  colorAnimation[4]:
-    serializedVersion: 2
-    rgba: 176387613
+  simulateInWorldSpace: 1
+  oneShot: 0
+  ellipsoid: {x: 12, y: 12, z: 12}
+  minEmitterRange: 0
+  animateColor: 1
+  colorAnimation:
+  - {r: 0.121568627, g: 0.466666667, b: 0.643137255, a: 1}
+  - {r: 0.333333333, g: 0.654901961, b: 0.654901961, a: 1}
+  - {r: 0.184313725, g: 0.62745098, b: 0.607843137, a: 1}
+  - {r: 0.388235294, g: 0.811764706, b: 0.811764706, a: 0.133333333}
+  - {r: 0.11372549, g: 0.462745098, b: 0.51372549, a: 0.0392156863}
   worldRotationAxis: {x: 0, y: 0, z: 0}
   localRotationAxis: {x: 0, y: 120, z: 0}
   sizeGrow: 10
   rndForce: {x: 0, y: 0, z: 0}
   force: {x: 0, y: 0, z: 0}
   damping: 1
-  stopSimulation: 0
   autodestruct: 0
---- !u!26 &26006394129431364
-ParticleRenderer:
-  serializedVersion: 2
+--- !u!114 &26006394129431364
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1578674370196351}
   m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_LightmapIndex: 255
-  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
-  m_Materials:
-  - {fileID: 2100000, guid: 255bf6b35eb47be48952ebe545ae4e41, type: 2}
-  m_SubsetIndices: []
-  m_StaticBatchRoot: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_CameraVelocityScale: 0
-  m_StretchParticles: 4
-  m_LengthScale: 2
-  m_VelocityScale: 0
-  m_MaxParticleSize: 0.6
-  UV Animation:
-    x Tile: 1
-    y Tile: 1
-    cycles: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3445885073c14ce5a867f75415bad67f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  visible: 1
+  m_Material: {fileID: 2100000, guid: 255bf6b35eb47be48952ebe545ae4e41, type: 2}
+  stretchMode: 4
+  lengthScale: 2
+  velocityScale: 0
+  cameraVelocityScale: 0
+  maxParticleSize: 0.6
+  uvTilesX: 1
+  uvTilesY: 1
+  uvCycles: 1
 --- !u!1 &1753492390306415
 GameObject:
   serializedVersion: 3
@@ -375,9 +356,8 @@ GameObject:
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
   - 4: {fileID: 4284175683320301}
-  - 15: {fileID: 15273732333228727}
-  - 12: {fileID: 12577066375461295}
-  - 26: {fileID: 26267002698046454}
+  - 114: {fileID: 15273732333228727}
+  - 114: {fileID: 26267002698046454}
   m_Layer: 0
   m_Name: WhirlwindOuter
   m_TagString: Untagged
@@ -397,14 +377,17 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_Children: []
   m_Father: {fileID: 4426616064482115}
---- !u!15 &15273732333228727
-EllipsoidParticleEmitter:
-  serializedVersion: 2
+--- !u!114 &15273732333228727
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1753492390306415}
   m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c3b975405704704acce18127ba4bbdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_Emit: 1
   minSize: 20
   maxSize: 120
@@ -420,66 +403,45 @@ EllipsoidParticleEmitter:
   angularVelocity: 1500
   rndAngularVelocity: 200
   rndRotation: 1
-  Simulate in Worldspace?: 1
-  m_OneShot: 0
-  m_Ellipsoid: {x: 12, y: 12, z: 12}
-  m_MinEmitterRange: 0
---- !u!12 &12577066375461295
-ParticleAnimator:
-  m_ObjectHideFlags: 0
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1753492390306415}
-  Does Animate Color?: 1
-  colorAnimation[0]:
-    serializedVersion: 2
-    rgba: 4288968479
-  colorAnimation[1]:
-    serializedVersion: 2
-    rgba: 4289177429
-  colorAnimation[2]:
-    serializedVersion: 2
-    rgba: 4288389167
-  colorAnimation[3]:
-    serializedVersion: 2
-    rgba: 584044387
-  colorAnimation[4]:
-    serializedVersion: 2
-    rgba: 176387613
+  simulateInWorldSpace: 1
+  oneShot: 0
+  ellipsoid: {x: 12, y: 12, z: 12}
+  minEmitterRange: 0
+  animateColor: 1
+  colorAnimation:
+  - {r: 0.121568627, g: 0.466666667, b: 0.643137255, a: 1}
+  - {r: 0.333333333, g: 0.654901961, b: 0.654901961, a: 1}
+  - {r: 0.184313725, g: 0.62745098, b: 0.607843137, a: 1}
+  - {r: 0.388235294, g: 0.811764706, b: 0.811764706, a: 0.133333333}
+  - {r: 0.11372549, g: 0.462745098, b: 0.51372549, a: 0.0392156863}
   worldRotationAxis: {x: 0, y: 0, z: 0}
   localRotationAxis: {x: 0, y: 120, z: 0}
   sizeGrow: 12
   rndForce: {x: 0, y: 0, z: 0}
   force: {x: 0, y: 0, z: 0}
   damping: 1
-  stopSimulation: 0
   autodestruct: 0
---- !u!26 &26267002698046454
-ParticleRenderer:
-  serializedVersion: 2
+--- !u!114 &26267002698046454
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1753492390306415}
   m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_LightmapIndex: 255
-  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
-  m_Materials:
-  - {fileID: 2100000, guid: 255bf6b35eb47be48952ebe545ae4e41, type: 2}
-  m_SubsetIndices: []
-  m_StaticBatchRoot: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_CameraVelocityScale: 0
-  m_StretchParticles: 4
-  m_LengthScale: 2
-  m_VelocityScale: 0
-  m_MaxParticleSize: 0.8
-  UV Animation:
-    x Tile: 1
-    y Tile: 1
-    cycles: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3445885073c14ce5a867f75415bad67f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  visible: 1
+  m_Material: {fileID: 2100000, guid: 255bf6b35eb47be48952ebe545ae4e41, type: 2}
+  stretchMode: 4
+  lengthScale: 2
+  velocityScale: 0
+  cameraVelocityScale: 0
+  maxParticleSize: 0.8
+  uvTilesX: 1
+  uvTilesY: 1
+  uvCycles: 1
 --- !u!1 &1261809205948094
 GameObject:
   serializedVersion: 3
@@ -488,9 +450,8 @@ GameObject:
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
   - 4: {fileID: 4851291101119013}
-  - 15: {fileID: 15620326899477328}
-  - 12: {fileID: 12635455850050801}
-  - 26: {fileID: 26019445037775855}
+  - 114: {fileID: 15620326899477328}
+  - 114: {fileID: 26019445037775855}
   m_Layer: 0
   m_Name: WhirlwindOuter
   m_TagString: Untagged
@@ -510,14 +471,17 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_Children: []
   m_Father: {fileID: 4426616064482115}
---- !u!15 &15620326899477328
-EllipsoidParticleEmitter:
-  serializedVersion: 2
+--- !u!114 &15620326899477328
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1261809205948094}
   m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c3b975405704704acce18127ba4bbdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   m_Emit: 1
   minSize: 20
   maxSize: 120
@@ -533,63 +497,42 @@ EllipsoidParticleEmitter:
   angularVelocity: 2
   rndAngularVelocity: 0
   rndRotation: 1
-  Simulate in Worldspace?: 1
-  m_OneShot: 0
-  m_Ellipsoid: {x: 10, y: 10, z: 10}
-  m_MinEmitterRange: 0
---- !u!12 &12635455850050801
-ParticleAnimator:
-  m_ObjectHideFlags: 0
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1261809205948094}
-  Does Animate Color?: 1
-  colorAnimation[0]:
-    serializedVersion: 2
-    rgba: 184549375
-  colorAnimation[1]:
-    serializedVersion: 2
-    rgba: 3036676095
-  colorAnimation[2]:
-    serializedVersion: 2
-    rgba: 4294967295
-  colorAnimation[3]:
-    serializedVersion: 2
-    rgba: 3036676095
-  colorAnimation[4]:
-    serializedVersion: 2
-    rgba: 184549375
+  simulateInWorldSpace: 1
+  oneShot: 0
+  ellipsoid: {x: 10, y: 10, z: 10}
+  minEmitterRange: 0
+  animateColor: 1
+  colorAnimation:
+  - {r: 1, g: 1, b: 1, a: 0.0392156863}
+  - {r: 1, g: 1, b: 1, a: 0.705882353}
+  - {r: 1, g: 1, b: 1, a: 1}
+  - {r: 1, g: 1, b: 1, a: 0.705882353}
+  - {r: 1, g: 1, b: 1, a: 0.0392156863}
   worldRotationAxis: {x: 0, y: 0, z: 0}
   localRotationAxis: {x: 0, y: 0, z: 0}
   sizeGrow: 2
   rndForce: {x: 0, y: 0, z: 0}
   force: {x: 0, y: 0, z: 0}
   damping: 1
-  stopSimulation: 0
   autodestruct: 0
---- !u!26 &26019445037775855
-ParticleRenderer:
-  serializedVersion: 2
+--- !u!114 &26019445037775855
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1261809205948094}
   m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_LightmapIndex: 255
-  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
-  m_Materials:
-  - {fileID: 2100000, guid: 4b57ef54f8c2a094b9ba9dc98ceccbd2, type: 2}
-  m_SubsetIndices: []
-  m_StaticBatchRoot: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_CameraVelocityScale: 0
-  m_StretchParticles: 0
-  m_LengthScale: 2
-  m_VelocityScale: 0
-  m_MaxParticleSize: 0.3
-  UV Animation:
-    x Tile: 1
-    y Tile: 1
-    cycles: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3445885073c14ce5a867f75415bad67f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  visible: 1
+  m_Material: {fileID: 2100000, guid: 4b57ef54f8c2a094b9ba9dc98ceccbd2, type: 2}
+  stretchMode: 0
+  lengthScale: 2
+  velocityScale: 0
+  cameraVelocityScale: 0
+  maxParticleSize: 0.3
+  uvTilesX: 1
+  uvTilesY: 1
+  uvCycles: 1
