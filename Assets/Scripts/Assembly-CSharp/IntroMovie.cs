@@ -18,6 +18,11 @@ public class IntroMovie : MonoBehaviour
 
     bool isPlaying;
 
+    // Kalau video gagal diputar di suatu HP, game tetap lanjut (tidak diam di layar hitam).
+    private const float kStartTimeout = 8f;
+    private float mStartTime;
+    private bool mLeaving;
+
 	private void Start()
 	{
         if (videoPlayer == null)
@@ -31,6 +36,27 @@ public class IntroMovie : MonoBehaviour
 
         videoPlayer.audioOutputMode = VideoAudioOutputMode.AudioSource;
         videoPlayer.SetTargetAudioSource(0, audioSource);
+
+        mStartTime = Time.realtimeSinceStartup;
+        videoPlayer.errorReceived += OnVideoError;
+    }
+
+    private void OnDestroy()
+    {
+        if (videoPlayer != null) videoPlayer.errorReceived -= OnVideoError;
+    }
+
+    private void OnVideoError(VideoPlayer source, string message)
+    {
+        UnityEngine.Debug.LogWarning("IntroMovie: video gagal diputar: " + message);
+        GoNext();
+    }
+
+    private void GoNext()
+    {
+        if (mLeaving) return;
+        mLeaving = true;
+        UnityEngine.SceneManagement.SceneManager.LoadScene("StoryMoviePre");
     }
 
 	private void Update()
@@ -56,11 +82,12 @@ public class IntroMovie : MonoBehaviour
         if (!isPlaying)
         {
             if (videoPlayer.isPlaying) isPlaying = true;
+            else if (Time.realtimeSinceStartup - mStartTime > kStartTimeout) GoNext();
             return;
         }
         if (!videoPlayer.isPlaying || Input.GetMouseButton(0) || Input.GetKeyDown(KeyCode.Space))
 		{
-            UnityEngine.SceneManagement.SceneManager.LoadScene("StoryMoviePre");
+            GoNext();
         }
     }
 

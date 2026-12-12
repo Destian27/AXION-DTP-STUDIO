@@ -17,3 +17,10 @@ Tanda tangan tetap (opsional, untuk build lokal / CI): `Keystore/dtp.keystore` d
 ## Kalau build gagal lagi di tahap IL2CPP
 
 Gejala di log: `*** Tundra build failed` dengan teks `is marked as leaf input cacheable ... implicit input files have been discovered`, tepat sesudah baris `Lib_Android_arm64 ... il2cpp.a`. Semua file yang disebut berada di folder Unity Editor (`C:/Mount/Unity/Data/il2cpp/...`), bukan di proyek ini, jadi ini masalah Unity/Unity Cloud pada versi editor tertentu. Coba: (1) ganti versi Unity di `ProjectSettings/ProjectVersion.txt` ke patch 6000.0.x lain (hapus baris `m_EditorVersionWithRevision` kalau ada, lalu commit), (2) kirim log barunya.
+
+## Perbaikan build #12: "Ada masalah saat mengurai paket"
+
+- Pada screenshot, installer Android gagal saat **menyalin** APK (sebelum membaca isinya). Penyebab paling umum: penyimpanan HP penuh. Sediakan minimal 1,5 GB, pindahkan APK ke folder Download, lalu pasang lewat aplikasi File bawaan.
+- Library native sekarang dikompres (`AndroidCompressNativeLibs.cs`) supaya APK lebih kecil.
+- Video intro/cerita yang gagal diputar tidak lagi membuat game macet di layar hitam.
+- Tanda tangan APK dibuat tetap (`AndroidFixedSigning.cs`). Kalau versi lama sudah terpasang dengan tanda tangan lain, hapus dulu sekali (data save ikut terhapus).

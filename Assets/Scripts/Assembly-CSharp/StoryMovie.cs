@@ -9,6 +9,34 @@ public class StoryMovie : MonoBehaviour
 
     bool isPlaying;
 
+    private const float kStartTimeout = 10f;
+    private float mStartTime;
+    private bool mLeaving;
+
+    private void Start()
+    {
+        mStartTime = Time.realtimeSinceStartup;
+        videoPlayer.errorReceived += OnVideoError;
+    }
+
+    private void OnDestroy()
+    {
+        if (videoPlayer != null) videoPlayer.errorReceived -= OnVideoError;
+    }
+
+    private void OnVideoError(VideoPlayer source, string message)
+    {
+        UnityEngine.Debug.LogWarning("StoryMovie: video gagal diputar: " + message);
+        GoNext();
+    }
+
+    private void GoNext()
+    {
+        if (mLeaving) return;
+        mLeaving = true;
+        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+    }
+
     private void Update()
 	{
 		mStaggeredOperationsPerUpdates++;
@@ -31,11 +59,12 @@ public class StoryMovie : MonoBehaviour
         if (!isPlaying)
         {
             if (videoPlayer.isPlaying) isPlaying = true;
+            else if (Time.realtimeSinceStartup - mStartTime > kStartTimeout) GoNext();
             return;
         }
 		if (!videoPlayer.isPlaying || Input.GetMouseButton(0) || Input.GetKeyDown(KeyCode.Space))
 		{
-			UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+			GoNext();
 		}
     }
 
