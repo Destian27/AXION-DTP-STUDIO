@@ -22,7 +22,7 @@
 	position = 682, 550
 	priority = 999
 	anchor = MiddleCenter
-	text = Exit Now
+	text = Keluar
 	[transition]
 		[alpha]
 			alpha = 0			

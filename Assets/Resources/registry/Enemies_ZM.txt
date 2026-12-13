@@ -1,7 +1,7 @@
 
 / Based on "L_Zombie_Melee"
 [Farmer]
-	displayName = Farmer
+	displayName = Petani
 	prefab = Characters/PFFarmer
 	weaponMeleePrefab = Props/PFFarmerssword
 	health = 65
@@ -20,7 +20,7 @@
 
 / Based on "L_Zombie_Ax"
 [FarmerAx]
-	displayName = Farmer
+	displayName = Petani
 	prefab = Characters/PFFarmer
 	weaponMeleePrefab = Props/PFaxe
 	health = 105
@@ -39,7 +39,7 @@
 
 / Based on "L_Zombie_Sword"
 [FarmerSword]
-	displayName = Farmer
+	displayName = Petani
 	prefab = Characters/PFFarmer
 	weaponMeleePrefab = Props/samuraibasesword
 	health = 175
@@ -154,7 +154,7 @@
 
 / Based on "Oni_Boss"
 [FarmerBig]
-	displayName = Farmer
+	displayName = Petani
 	prefab = Characters/PFFarmerBig
 	weaponMeleePrefab = Props/PFFarmerssword
 	lane = center

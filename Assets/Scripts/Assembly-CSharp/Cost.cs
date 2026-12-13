@@ -104,16 +104,16 @@ public struct Cost
 	{
 		if (soft == 0 && hard == 0)
 		{
-			return "Free";
+			return "Gratis";
 		}
 		if (soft == 0)
 		{
-			return hard + " Gems";
+			return hard + " Permata";
 		}
 		string text = soft + " Coins";
 		if (hard > 0)
 		{
-			text = text + " or " + hard + " Gems";
+			text = text + " or " + hard + " Permata";
 		}
 		int num = percentOff;
 		if (num != 0)

@@ -20,6 +20,13 @@ public class SingleCostDisplay : SUIProcess, IHasVisualAttributes
 
 	private bool mIconValid;
 
+	// Jarak horizontal ikon-angka mengikuti skala ikon, bukan regangan lebar layar.
+	private static Vector2 Uniform(Vector2 v)
+	{
+		AutoScaler s = WeakGlobalInstance<SUIScreen>.instance.autoScaler;
+		return new Vector2(v.x * s.toDevice(1f) / s.toDeviceX(1f), v.y);
+	}
+
 	public float priority
 	{
 		get
@@ -97,7 +104,7 @@ public class SingleCostDisplay : SUIProcess, IHasVisualAttributes
 		{
 			if (mIcon.visible)
 			{
-				return mLabel.area.width + mIcon.area.width + 4f;
+				return mLabel.area.width + mIcon.area.width + Uniform(new Vector2(4f, 0f)).x;
 			}
 			return mLabel.area.width;
 		}
@@ -127,11 +134,11 @@ public class SingleCostDisplay : SUIProcess, IHasVisualAttributes
 	private void Init(string fontName)
 	{
 		mIcon = new SUISprite();
-		mIcon.position = mPosition + kIconOffset;
+		mIcon.position = mPosition + Uniform(kIconOffset);
 		mLabel = new SUILabel(fontName);
 		mLabel.alignment = TextAlignment.Left;
 		mLabel.anchor = TextAnchor.MiddleLeft;
-		mLabel.position = mPosition + kLabelOffset;
+		mLabel.position = mPosition + Uniform(kLabelOffset);
 		mLabel.shadowOffset = new Vector2(2f, 2f);
 		mLabel.shadowColor = new Color(0f, 0f, 0f);
 	}
@@ -187,8 +194,8 @@ public class SingleCostDisplay : SUIProcess, IHasVisualAttributes
 		{
 			mIcon.texture = currencyICon;
 			mIconValid = true;
-			mIcon.position = mPosition + kIconOffset;
-			mLabel.position = mPosition + kLabelOffset;
+			mIcon.position = mPosition + Uniform(kIconOffset);
+			mLabel.position = mPosition + Uniform(kLabelOffset);
 		}
 		if (val == 0)
 		{
@@ -215,7 +222,7 @@ public class SingleCostDisplay : SUIProcess, IHasVisualAttributes
 			{
 				mSlash = new SUISprite("Sprites/Menus/sales_slash");
 			}
-			mSlash.position = mPosition + kSlashOffset;
+			mSlash.position = mPosition + Uniform(kSlashOffset);
 			priority = mIcon.priority;
 			alpha = mIcon.alpha;
 			visible = mLabel.visible;

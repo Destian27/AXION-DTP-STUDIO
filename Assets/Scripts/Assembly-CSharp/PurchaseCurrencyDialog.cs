@@ -357,18 +357,18 @@ public class PurchaseCurrencyDialog : IDialog
 			SetAllButtonsVisible(true);
 			return;
 		case "REFUNDED":
-			text = "Purchase has been refunded.";
+			text = "Dana pembelian dikembalikan.";
 			break;
 		case "CANCELED":
 		case "RESULT_USER_CANCELED":
-			text = "Purchase Canceled.";
+			text = "Pembelian dibatalkan.";
 			break;
 		case "IAP_TIMEOUT":
 			ApplicationUtilities.instance.IAPSyncTransactions();
-			text = "Purchase Timed-out.";
+			text = "Waktu pembelian habis.";
 			break;
 		default:
-			text = "Purchase Failed.";
+			text = "Pembelian gagal.";
 			break;
 		}
 		SetAllButtonsVisible(false);

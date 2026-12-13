@@ -45,6 +45,13 @@ public class MenuWith3DLevelManager : WeakGlobalInstance<MenuWith3DLevelManager>
 	public MenuWith3DLevelManager(BoxCollider spawnArea)
 	{
 		SetUniqueInstance(this);
+		// Layar lebih lebar dari 16:9: tahan lebar pandang agar tepi latar 3D tidak terlihat.
+		Camera cam = Camera.main;
+		if (cam != null && cam.aspect > 1.7778f)
+		{
+			float half = Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) * 1.7778f / cam.aspect;
+			cam.fieldOfView = 2f * Mathf.Atan(half) * Mathf.Rad2Deg;
+		}
 		mLayout = new SUILayout(Singleton<PlayModesManager>.instance.selectedModeData["layout_MenuWith3D"]);
 		((SUIButton)mLayout["waveButton"]).onButtonPressed = OnSelectWaveButtonPress;
 		((SUIButton)mLayout["waveButton"]).text = WaveManager.GetNextWaveNumberDisplay();

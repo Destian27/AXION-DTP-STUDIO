@@ -256,7 +256,7 @@ public class SUILabel : SUIWidget
 			{
 				return Mathf.FloorToInt(WeakGlobalInstance<SUIScreen>.instance.autoScaler.toDeviceX(mMaxWidth));
 			}
-			return Mathf.FloorToInt(WeakGlobalInstance<SUIScreen>.instance.autoScaler.toDeviceX(mMaxWidth) / mFontScale);
+			return Mathf.FloorToInt(WeakGlobalInstance<SUIScreen>.instance.autoScaler.toDeviceX(mMaxWidth));
 		}
 	}
 
@@ -355,7 +355,9 @@ public class SUILabel : SUIWidget
 			Debug.Log("ERROR: Could not load font: " + fontFile);
 		}
 		mTextSprite.font = font;
-		mTextSprite.pixelOffset = new Vector2(0f, mTextSprite.font.lineHeight * 0.825f);
+		// Glyph digambar menggantung dari tepi atas baris, jadi tidak perlu offset tambahan.
+		mTextSprite.pixelOffset = Vector2.zero;
+		mTextSprite.fontScale = mFontScale;
 	}
 
 	private void refreshDisplay(bool forceRefresh)

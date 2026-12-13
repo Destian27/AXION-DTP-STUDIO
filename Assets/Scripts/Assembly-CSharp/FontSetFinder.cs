@@ -7,6 +7,9 @@ internal class FontSetFinder : Singleton<FontSetFinder>
 
 	private SDFTreeNode mConfig;
 
+	// Skala font bitmap agar tinggi huruf selalu sebanding dengan desain 768 px.
+	private float mScreenScale = 1f;
+
 	public string basePath
 	{
 		get
@@ -27,7 +30,17 @@ internal class FontSetFinder : Singleton<FontSetFinder>
 				string value = attribute.Value;
 				list.Add(int.Parse(value));
 			}
-			text = AutoFindClosestResolutionFolderPath(list);
+			list.Sort();
+			text = list[list.Count - 1].ToString();
+			for (int i = 0; i < list.Count; i++)
+			{
+				if (list[i] >= ScreenShortSide)
+				{
+					text = list[i].ToString();
+					break;
+				}
+			}
+			mScreenScale = (float)ScreenShortSide / int.Parse(text);
 		}
 		Debug.Log("Using font REZ: " + text.ToString());
 		mBasePath = Singleton<Localizer>.instance.LocalizeFontPath("Fonts/" + text + "/");
@@ -43,14 +56,14 @@ internal class FontSetFinder : Singleton<FontSetFinder>
 	{
 		if (mConfig == null || !mConfig.hasChild(fontName))
 		{
-			return 1f;
+			return mScreenScale;
 		}
 		SDFTreeNode sDFTreeNode = mConfig.to(fontName);
 		if (sDFTreeNode.hasAttribute("scale"))
 		{
 			return float.Parse(sDFTreeNode["scale"], System.Globalization.CultureInfo.InvariantCulture);
 		}
-		return 1f;
+		return mScreenScale;
 	}
 
 	public string GetPrefab(string fontName)
@@ -67,20 +80,11 @@ internal class FontSetFinder : Singleton<FontSetFinder>
 		return string.Empty;
 	}
 
-	private string AutoFindClosestResolutionFolderPath(List<int> allRez)
+	private static int ScreenShortSide
 	{
-		int i = 0;
-		string result = allRez[i].ToString();
-		int num = Mathf.Abs(Screen.height - allRez[i]);
-		for (; i < allRez.Count; i++)
+		get
 		{
-			int num2 = Mathf.Abs(Screen.height - allRez[i]);
-			if (num2 < num)
-			{
-				num = num2;
-				result = allRez[i].ToString();
-			}
+			return Mathf.Min(Screen.width, Screen.height);
 		}
-		return result;
 	}
 }

@@ -53,11 +53,11 @@ public class WaveBanner
 		}
 		else if (Singleton<Profile>.instance.inBonusWave)
 		{
-			((SUILabel)mLayout["wave"]).text = "Bonus Wave";
+			((SUILabel)mLayout["wave"]).text = "Gelombang Bonus";
 		}
 		else
 		{
-			((SUILabel)mLayout["wave"]).text = "Wave " + WaveManager.GetNextWaveNumberDisplay();
+			((SUILabel)mLayout["wave"]).text = "Gelombang " + WaveManager.GetNextWaveNumberDisplay();
 		}
 		mLayout.frame = 0f;
 		mTimer = 1.5f;

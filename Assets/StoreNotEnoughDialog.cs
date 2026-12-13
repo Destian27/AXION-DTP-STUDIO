@@ -70,7 +70,7 @@ public class StoreNotEnoughDialog : IDialog
         sUIButton.text = "OK";
         sUIButton.onButtonPressed = OnClick;
 
-        ((SUILabel)mLayout["title"]).text = "Not enough currency.";
+        ((SUILabel)mLayout["title"]).text = "Uang tidak cukup.";
         if (itemDesc.locked)
         {
             sUIButton.visible = false;

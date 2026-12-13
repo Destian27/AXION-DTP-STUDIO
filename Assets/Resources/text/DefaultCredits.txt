@@ -1,9 +1,9 @@
 *Samurai vs Zombies Defense
 -
-*A GLU Mobile Game
+*Game GLU Mobile
 -
 -
-*SVZ TEAM
+*TIM SVZ
 Nathan Bachelder
 Irin Berry
 Scott Brothers
@@ -47,7 +47,7 @@ Lori Cox
 Max Schlienger
 Tao Tao
 -
-*SPECIAL THANKS
+*TERIMA KASIH KHUSUS
 Jason Bay
 Bradley Bifulco
 Stephanie Blue
